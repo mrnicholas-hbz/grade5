@@ -149,7 +149,7 @@ table.words{width:100%;border-collapse:collapse;font-size:17px}
 .dots i.r{background:var(--green)}.dots i.w{background:var(--red)}.dots i.c{outline:3px solid var(--terra);outline-offset:1px}
 .qtext{font-size:22px;margin:4px 0 14px}
 .qfig svg,.opt svg{width:100%;max-width:620px;display:block;margin:0 auto}
-.qfig{margin-bottom:12px}
+.qfig{margin-bottom:12px}.qfig img{display:block;width:100%;max-width:640px;margin:0 auto;border-radius:14px;border:3px solid var(--tan)}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .opts.figs{grid-template-columns:1fr}
 .opt{border:3px solid var(--tan);background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;font-size:19px;font-weight:400;min-height:60px;text-align:start;display:flex;gap:10px;align-items:center}
@@ -246,15 +246,15 @@ table.words{width:100%;border-collapse:collapse;font-size:17px}
 <div class="drawer" id="drw" role="dialog" aria-modal="true" aria-label="Help"><div class="shade" id="drwShade"></div><div class="panel2" id="drwBody"></div></div>
 <canvas class="confetti" id="conf"></canvas>
 
-<script src="data.js?v=g5-1"></script>
+<script src="data.js?v=g5-2"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const KEY = "g5_progress";
 /* text with stacked fractions: write {3/4} for a fraction and 2{3/4} for a mixed number */
-const fx = s => esc(s).replace(/(\d+)?\{([^{}\/]+)\/([^{}\/]+)\}/g, (_, w, n, d) =>
-  `<span class="fq" role="img" aria-label="${w ? w + " and " : ""}${n} over ${d}">${w ? `<span>${w}</span>` : ""}<span class="fr"><span>${n}</span><span>${d}</span></span></span>`);
+const fx = s => esc(s).replace(/(\d+)?\{([^{}\/]+)\/([^{}\/]+)\}([.,:!?]?)/g, (_, w, n, d, p) =>
+  `<span style="white-space:nowrap"><span class="fq" role="img" aria-label="${w ? w + " and " : ""}${n} over ${d}">${w ? `<span>${w}</span>` : ""}<span class="fr"><span>${n}</span><span>${d}</span></span></span>${p}</span>`);
 const PASS = 4;
 const PUB = LESSONS.filter(l => l.published);
 
@@ -477,7 +477,7 @@ function renderQuiz(lv) {
       <button class="btn" id="nextQ" style="margin-left:auto">${last ? "See my score" : "Next question"} ▶</button></div></div>`;
   }
   st.innerHTML = `${head}<div class="helpbar"><span style="align-self:center;font-weight:500;color:var(--soft)">Need help?</span><button class="btn alt" id="hW">🔤 Key words</button><button class="btn alt" id="hS">🖼 Slides</button></div><div class="qn" style="font-weight:600;color:var(--accent)">Question ${run.i + 1} of ${qs.length}${(run.streak || 0) >= 2 ? `<span class="combo">🔥 ${run.streak} in a row</span>` : ""}</div><p class="qtext">${fx(q.q)}</p>
-    ${q.fig ? `<div class="qfig">${nl(...q.fig)}</div>` : ""}<div class="opts ${isFig ? "figs" : ""}">${optHtml}</div>${fb}`;
+    ${q.fig ? `<div class="qfig">${nl(...q.fig)}</div>` : ""}${q.img ? `<div class="qfig"><img src="${q.img}" alt="Picture for this question"></div>` : ""}<div class="opts ${isFig ? "figs" : ""}">${optHtml}</div>${fb}`;
   document.querySelectorAll(".opt").forEach(b => b.onclick = () => {
     const ok = +b.dataset.j === q.a;
     run.picks[run.i] = +b.dataset.j; run.streak = ok ? (run.streak || 0) + 1 : 0;

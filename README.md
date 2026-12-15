@@ -5,3 +5,8 @@ No logins. No personal data is collected; progress is saved only in each student
 
 - `index.html` + `data.js`: the website (add a lesson by filling its entry in `data.js`)
 - `assets/`: logo, cartoon, and each lesson's video, slides and PDF
+- `tools/`: the scripts that build the slides, videos and quiz data. Each lesson is one file in `tools/lessons/`.
+
+To change a lesson: edit its file in `tools/lessons/`, then run `python3 tools/build.py check 8-1`, then `slides`, `voice`, `video` and `data` the same way.
+Write fractions as `{3/4}` and mixed numbers as `2{3/4}`. `check` tests every equation and every quiz answer.
+Needs: cairocffi, kokoro-onnx, sherpa-onnx, arabic-reshaper, python-bidi, Pillow, ffmpeg, and the fonts Lexend, Josefin Sans and Noto Naskh Arabic.
