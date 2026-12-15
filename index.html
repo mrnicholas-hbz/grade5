@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 5 Math · Hamdan Bin Zayed School</title>
+<meta name="claude:search" content="A class website for Grade 5 Math students. Students watch short lesson videos with a cartoon teacher, click through lesson slides, learn key words in English and Arabic, and take three quizzes per lesson that unlock the next lesson. Charcoal and terracotta school colors with big friendly buttons, stars and a progress tracker; no logins.">
+<link rel="icon" href="assets/logo_small.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#f5f0ea,#1e1d1c);--card:light-dark(#fff,#2b2a28);--ink:light-dark(#2f2e2b,#f3eee8);--soft:light-dark(#66645f,#c4beb6);
+ --head:#5a5957;--deep:#43423f;--pill:#dcd4ca;--strip:light-dark(#e7dcca,#3a3732);
+ --terra:#a55f34;--accent:light-dark(#a55f34,#e2a27a);--dark:light-dark(#43423f,#e7dcca);--tan:light-dark(#dcd4ca,#4b4844);--gold:#d9a521;--blue:light-dark(#1e6fb8,#6fb0ee);--red:light-dark(#c62828,#ff7b72);--green:light-dark(#2e7d32,#7fd27f);--teal:#2a9d8f;--lock:light-dark(#ebe5dd,#262523)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lexend,system-ui,sans-serif;font-weight:400;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:600}
+b,strong{font-weight:600}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.ar{font-family:"Noto Naskh Arabic",serif;direction:rtl}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;border:0;background:var(--terra);color:#fff;font-weight:500;font-size:17px;text-decoration:none}
+.btn.alt{background:var(--card);color:var(--dark);box-shadow:inset 0 0 0 3px var(--tan)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.fq{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;white-space:nowrap}.fr{display:inline-flex;flex-direction:column;text-align:center;line-height:1.15;font-size:.86em;margin:0 2px}.fr>span{padding:1px 4px}.fr>span+span{border-top:2px solid currentColor}
+.ns{display:none}@media (max-width:600px){.nl{display:none}.ns{display:inline}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--head);color:#fff;border-bottom:6px solid var(--terra);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:72px;flex-wrap:wrap;padding-block:8px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand img{width:52px;height:52px;background:#fff;border-radius:50%;padding:3px}
+.brand b{display:block;font-size:22px}.brand small{opacity:.9;font-size:14px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:500}
+nav a.on{background:var(--pill);color:var(--deep)}
+.stars{background:#fff;color:var(--deep);border-radius:999px;padding:6px 14px;font-weight:600;display:flex;gap:6px;align-items:center;border:0;min-height:44px}
+</style>
+<header>
+ <div class="wrap">
+  <a class="brand" href="#home"><img src="assets/logo_small.png" alt="Hamdan Bin Zayed School logo"><span><b>Grade 5 Math</b><small>Hamdan Bin Zayed School</small></span></a>
+  <nav><a href="#home" id="nav-home">Home</a><a href="#unit-8" id="nav-u8"><span class="nl">Unit </span><span class="ns">U</span>8</a><a href="#unit-9" id="nav-u9"><span class="nl">Unit </span><span class="ns">U</span>9</a><a href="#unit-10" id="nav-u10"><span class="nl">Unit </span><span class="ns">U</span>10</a><a href="#trophies" id="nav-tr">🏆<span class="nl"> Trophies</span></a></nav>
+  <span class="chips"><span class="stars" title="Your stars">⭐ <span id="starCount">0</span></span><a class="stars" href="#trophies" title="Your awards" style="text-decoration:none">🏆 <span id="awCount">0</span></a></span>
+ </div>
+</header>
+
+<main id="app"></main>
+
+<style>
+footer{margin-top:60px;border-top:6px solid var(--terra);background:var(--deep);color:#fff;padding:26px 0;font-size:15px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+</style>
+<footer><div class="wrap"><span>Made by Mr. Ramsey for HBZ Grade 5 Math students. No logins. No personal data is collected. Progress is saved in this browser on this device.</span><span>Lessons follow Reveal Math Grade 5, Volume 2.</span></div></footer>
+
+<style>
+/* home */
+.hero{background:var(--deep);border-bottom:6px solid var(--terra);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:end;padding-top:34px}
+.hero h1{font-size:clamp(34px,6vw,56px)}
+.hero p{font-size:20px;max-width:34ch;opacity:.95}
+.hero .art{position:relative;height:330px}
+.hero .art img.t{position:absolute;bottom:-6px;right:18%;height:320px}
+.bubble{position:absolute;top:20px;left:0;background:#fff;color:var(--terra);font-weight:600;padding:12px 18px;border-radius:20px;font-size:20px;max-width:230px}
+.bubble::after{content:"";position:absolute;right:-12px;top:30px;border:10px solid transparent;border-left-color:#fff}
+.cont{background:var(--card);color:var(--ink);border-radius:24px;padding:20px;display:flex;gap:18px;align-items:center;margin:26px 0 34px;box-shadow:0 8px 0 var(--tan);flex-wrap:wrap}
+.cont img{width:160px;border-radius:14px}
+.soon{width:92px;height:92px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;font-size:30px;font-weight:600}
+.cont .grow{flex:1 1 260px}
+.cont small{color:var(--soft);font-weight:600}
+.cont h2{font-size:28px;margin:4px 0 8px}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.mod{background:var(--card);border-radius:24px;padding:22px;text-decoration:none;border:3px solid var(--tan);display:flex;flex-direction:column;gap:10px}
+.mod .num{width:56px;height:56px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;font-weight:600;font-size:26px}
+.mod.locked{background:var(--lock);color:var(--soft)}
+.mod.locked .num{background:var(--soft)}
+.bar{height:16px;border-radius:99px;background:var(--tan);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--terra));border-radius:99px}
+.sec-title{font-size:30px;margin:10px 0 16px;color:var(--dark)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .art{height:250px}.hero .art img.t{height:240px;right:6%}.bubble{max-width:170px;font-size:18px}}
+</style>
+
+<style>
+/* unit page */
+.mhead{background:var(--deep);color:#fff;padding:30px 0}
+.mhead small{font-weight:600;opacity:.9}.mhead h1{font-size:clamp(28px,5vw,44px);margin:6px 0 10px}
+.glance{background:var(--strip);border-radius:22px;padding:18px 22px;margin:-6px 0 26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;box-shadow:0 8px 0 var(--tan)}
+.glance b{font-size:30px;color:var(--accent);display:block}
+.lessons{display:grid;gap:14px}
+.lrow{background:var(--card);border-radius:20px;padding:14px;display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:16px;align-items:center;border:3px solid var(--tan)}
+.lrow img{width:150px;border-radius:12px;display:block}
+.lrow .ph{width:150px;aspect-ratio:16/9;border-radius:12px;background:var(--lock);display:grid;place-items:center;font-size:34px}
+.lrow h3{font-size:22px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{font-size:14px;font-weight:500;padding:3px 10px;border-radius:99px;background:var(--bg);color:var(--dark)}
+.tag.done{background:var(--green);color:#fff}
+.lrow.locked{background:var(--lock);color:var(--soft)}
+@media(max-width:640px){.lrow{grid-template-columns:1fr}.lrow img,.lrow .ph{width:100%}}
+</style>
+
+<style>
+/* lesson steps */
+.steps{display:flex;gap:8px;overflow-x:auto;padding:16px 0 6px;scrollbar-width:thin}
+.step{flex:1 0 118px;border:3px solid var(--tan);background:var(--card);color:var(--ink);border-radius:18px;padding:8px 10px;text-align:center;font-weight:500;font-size:15px;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.step .n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--tan);color:var(--dark);font-weight:600}
+.step.on{border-color:var(--accent);box-shadow:0 5px 0 var(--terra)}
+.step.on .n{background:var(--terra);color:#fff}
+.step.ok .n{background:var(--green);color:#fff}
+.step[disabled]{opacity:.5;cursor:not-allowed}
+.step.green.on{border-color:var(--green);box-shadow:0 5px 0 var(--green)}
+.step.yellow.on{border-color:var(--gold);box-shadow:0 5px 0 var(--gold)}
+.step.red.on{border-color:var(--red);box-shadow:0 5px 0 var(--red)}
+.stage{background:var(--card);border-radius:26px;padding:24px;margin-top:16px;border:3px solid var(--tan)}
+.stage h2{font-size:28px;color:var(--dark);margin-bottom:12px}
+.nav2{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:20px;flex-wrap:wrap}
+video{width:100%;border-radius:16px;background:#000;display:block}
+.ican{background:var(--strip);border-radius:16px;padding:14px 18px;font-size:18px;margin-bottom:14px}
+.ican b{color:var(--accent)}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;border-radius:16px;scrollbar-width:thin}
+.deck img{flex:0 0 100%;width:100%;scroll-snap-align:start;border-radius:14px;display:block}
+.deckbar{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.deckbar .count{font-weight:600;color:var(--dark);margin-right:auto}
+.backq{background:var(--gold);color:#2f2622;border-radius:16px;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px;font-weight:500}
+table.words{width:100%;border-collapse:collapse;font-size:17px}
+.words th{background:var(--deep);color:#fff;text-align:start;padding:10px;font-weight:500}
+.words td{padding:10px;border-bottom:2px solid var(--tan);vertical-align:middle}
+.words td.ar{font-size:21px;text-align:center}
+.notes{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.notes li{background:var(--bg);border-radius:14px;padding:10px 14px;border-left:6px solid var(--gold)}
+@media(max-width:600px){.words thead{display:none}.words tr{display:grid;padding:8px 0;border-bottom:2px solid var(--tan)}.words td{border:0;padding:2px 0}.words td.ar{text-align:start}}
+</style>
+
+<style>
+/* quiz */
+.lvl{display:flex;gap:12px;align-items:center;border-radius:18px;padding:12px 16px;margin-bottom:16px;font-weight:500}
+.lvl.green{background:color-mix(in srgb,var(--green) 14%,var(--card))}
+.lvl.yellow{background:color-mix(in srgb,var(--gold) 22%,var(--card))}
+.lvl.red{background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.lvl b{font-size:20px}
+.dots{display:flex;gap:6px;margin-left:auto}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--tan)}
+.dots i.r{background:var(--green)}.dots i.w{background:var(--red)}.dots i.c{outline:3px solid var(--terra);outline-offset:1px}
+.qtext{font-size:22px;margin:4px 0 14px}
+.qfig svg,.opt svg{width:100%;max-width:620px;display:block;margin:0 auto}
+.qfig{margin-bottom:12px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opts.figs{grid-template-columns:1fr}
+.opt{border:3px solid var(--tan);background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;font-size:19px;font-weight:400;min-height:60px;text-align:start;display:flex;gap:10px;align-items:center}
+.opt .L{width:34px;height:34px;flex:none;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:600;color:var(--dark)}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 15%,var(--card))}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.fb{margin-top:16px;border-radius:16px;padding:14px 16px;background:var(--bg)}
+.fb b.r{color:var(--green)}.fb b.w{color:var(--red)}
+.fb .row{margin-top:10px}
+.result{text-align:center;padding:10px}
+.result .big{font-size:52px;font-weight:600;color:var(--accent)}
+.result .st{font-size:36px;letter-spacing:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
+@media(max-width:560px){.opts{grid-template-columns:1fr}.qtext{font-size:20px}}
+</style>
+
+<style>
+/* gamification */
+.chips{display:flex;gap:6px}
+.celebrate{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(60,30,10,.75),rgba(20,10,5,.92));overflow:hidden}
+.celebrate.open{display:grid}
+.rays{position:absolute;width:160vmax;height:160vmax;left:50%;top:45%;margin:-80vmax 0 0 -80vmax;background:repeating-conic-gradient(from 0deg,rgba(255,215,90,.22) 0 10deg,transparent 10deg 20deg);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cbox{position:relative;text-align:center;color:#fff;padding:20px;max-width:520px}
+.award{font-size:min(38vw,190px);line-height:1;display:inline-block;animation:drop 1s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 12px 24px rgba(0,0,0,.5))}
+@keyframes drop{0%{transform:translateY(-120vh) rotate(-30deg) scale(.4)}70%{transform:translateY(0) rotate(8deg) scale(1.15)}100%{transform:translateY(0) rotate(0) scale(1)}}
+.award.wiggle{animation:drop 1s cubic-bezier(.2,1.6,.4,1) both,wig 1.6s 1.1s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-6deg) scale(1.05)}75%{transform:rotate(6deg) scale(1.05)}}
+.cbox h2{font-size:clamp(30px,6vw,46px);margin:10px 0 4px;color:#ffd75a;animation:pop .5s .6s both}
+.cbox p{font-size:20px;margin:6px 0 18px;animation:pop .5s .8s both}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
+.cbox .btn{animation:pop .5s 1.1s both;font-size:20px;background:#ffd75a;color:#3a2412}
+.float{position:fixed;z-index:35;pointer-events:none;font-weight:600;font-size:26px;color:var(--green);animation:up 1.1s ease-out forwards;text-shadow:0 2px 0 var(--card)}
+@keyframes up{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}20%{opacity:1;transform:translate(-50%,0) scale(1.15)}100%{opacity:0;transform:translate(-50%,-70px) scale(1)}}
+.combo{display:inline-block;margin-left:8px;background:var(--gold);color:#3a2412;border-radius:99px;padding:2px 12px;font-weight:600;animation:pop .35s both}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.opt.right{animation:glow .6s}
+@keyframes glow{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 60%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+.new{background:var(--red);color:#fff;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600;animation:pulse 1.2s infinite;margin-left:6px;vertical-align:middle}
+@keyframes pulse{50%{transform:scale(1.15)}}
+
+/* trophy room */
+.rank{background:var(--card);border-radius:24px;padding:20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;box-shadow:0 8px 0 var(--tan);margin:-10px 0 26px}
+.rank .badge{font-size:64px}
+.rank .grow{flex:1 1 240px}
+.rank h2{font-size:28px;color:var(--accent)}
+.shelf{background:var(--card);border-radius:24px;padding:18px 20px;margin-bottom:18px;border:3px solid var(--tan)}
+.shelf h3{color:var(--dark);margin-bottom:10px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.slot{background:var(--bg);border-radius:18px;padding:12px;text-align:center;border-bottom:8px solid #b07a4f}
+.slot .aw{font-size:34px;letter-spacing:2px}
+.slot .aw span.off{filter:grayscale(1);opacity:.25}
+.slot small{display:block;color:var(--soft)}
+.mini{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mini .aw{font-size:30px}
+@media (prefers-reduced-motion:reduce){.rays{display:none}}
+/* home trophy case */
+.tcase{display:flex;gap:18px;align-items:center;flex-wrap:wrap;text-decoration:none;color:#f6ead8;margin:0 0 34px;padding:20px 22px;border-radius:26px;
+  background:radial-gradient(120% 140% at 15% 0%,#6a5a4e 0%,#43423f 50%,#2c2b29 100%);box-shadow:0 10px 0 #a55f34,0 18px 30px rgba(0,0,0,.18);position:relative;overflow:hidden}
+.tcase::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.07) 50%,transparent 65%);pointer-events:none}
+.tcase .rk{display:flex;flex-direction:column;align-items:center;min-width:96px}
+.tcase .rk .ring{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-size:40px;background:radial-gradient(circle at 35% 30%,#fff6d6,#d9a521 55%,#8a6410);box-shadow:0 0 0 4px rgba(217,165,33,.35),0 0 24px rgba(217,165,33,.45)}
+.tcase .rk b{margin-top:8px;font-size:15px;letter-spacing:.5px;color:#f3c75a}
+.tcase .rk small{font-size:12px;color:#c9b39c}
+.tcase .plaques{flex:1 1 420px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.plq{border-radius:18px;padding:12px 8px 10px;text-align:center;background:rgba(255,255,255,.06);border:2px solid var(--m);box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+.plq .e{font-size:36px;line-height:1;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+.plq.zero .e{filter:grayscale(1);opacity:.35}
+.plq .c{font-size:24px;font-weight:700;margin-top:6px;color:var(--m)}
+.plq .c span{font-size:14px;font-weight:500;color:#c9b39c}
+.plq .l{font-size:12px;color:#d9c7b2;letter-spacing:.3px}
+.plq .pb{height:6px;border-radius:9px;background:rgba(255,255,255,.12);margin:8px 6px 0;overflow:hidden}
+.plq .pb i{display:block;height:100%;background:var(--m);border-radius:9px}
+.tcase .go{background:#f3c75a;color:#2c1c14;border-radius:99px;padding:10px 18px;font-weight:700;white-space:nowrap}
+@media (max-width:640px){.tcase .rk{width:100%}.tcase .plaques{grid-template-columns:repeat(2,1fr)}.tcase .go{width:100%;text-align:center}}
+</style>
+<div class="celebrate" id="cel" role="dialog" aria-modal="true" aria-labelledby="celT"><div class="rays"></div><div class="cbox" id="celBox"></div></div>
+<style>
+/* help drawer */
+.helpbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.helpbar .btn{min-height:42px;padding:6px 16px;font-size:16px}
+.drawer{position:fixed;inset:0;z-index:38;display:none}
+.drawer.open{display:block}
+.drawer .shade{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.drawer .panel2{position:absolute;right:0;top:0;bottom:0;width:min(720px,100%);background:var(--card);padding:18px;overflow-y:auto;box-shadow:-10px 0 30px rgba(0,0,0,.25);animation:slidein .25s ease-out}
+@keyframes slidein{from{transform:translateX(100%)}to{transform:none}}
+.drawer .top{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.drawer .top .tabb{border:3px solid var(--tan);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 16px;font-weight:500;min-height:44px}
+.drawer .top .tabb.on{border-color:var(--accent);background:var(--card)}
+</style>
+<div class="drawer" id="drw" role="dialog" aria-modal="true" aria-label="Help"><div class="shade" id="drwShade"></div><div class="panel2" id="drwBody"></div></div>
+<canvas class="confetti" id="conf"></canvas>
+
+<script src="data.js?v=g5-1"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const KEY = "g5_progress";
+/* text with stacked fractions: write {3/4} for a fraction and 2{3/4} for a mixed number */
+const fx = s => esc(s).replace(/(\d+)?\{([^{}\/]+)\/([^{}\/]+)\}/g, (_, w, n, d) =>
+  `<span class="fq" role="img" aria-label="${w ? w + " and " : ""}${n} over ${d}">${w ? `<span>${w}</span>` : ""}<span class="fr"><span>${n}</span><span>${d}</span></span></span>`);
+const PASS = 4;
+const PUB = LESSONS.filter(l => l.published);
+
+let S = { passed: {}, best: {}, reach: {} };
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+S.reach = S.reach || {};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+const qk = (l, i) => `${l.id}-${i + 1}`;
+const lessonDone = l => l.published && S.passed[qk(l, 0)] && S.passed[qk(l, 1)];   /* Warm-Up + Test Ready */
+const trophy = l => l.published && S.passed[qk(l, 2)];
+const opensOn = l => { const d = new Date(TERM_START + "T00:00:00"); d.setDate(d.getDate() + ((l.week || 1) - 1) * 7); return d; };
+const dateOpen = l => new Date() >= opensOn(l);
+const fmtDate = d => d.toLocaleDateString("en-US", { weekday: "short", day: "numeric", month: "short" });
+const lessonOpen = l => { if (!l.published) return false; const i = PUB.indexOf(l); return i === 0 || dateOpen(l) || lessonDone(PUB[i - 1]); };
+const starTotal = () => Object.values(S.best).reduce((a, b) => a + b, 0);
+
+/* sounds */
+let AC;
+function beep(kind) {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const now = AC.currentTime;
+    const notes = kind === "right" ? [[1047, 0], [1319, 0.09]] : kind === "win" ? [[784, 0], [988, 0.1], [1175, 0.2], [1568, 0.3]] : [[196, 0]];
+    notes.forEach(([f, d]) => {
+      const o = AC.createOscillator(), g = AC.createGain();
+      o.type = kind === "wrong" ? "triangle" : "sine"; o.frequency.setValueAtTime(f, now + d);
+      if (kind === "wrong") o.frequency.exponentialRampToValueAtTime(90, now + d + 0.3);
+      g.gain.setValueAtTime(0.0001, now + d); g.gain.exponentialRampToValueAtTime(0.25, now + d + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + d + 0.45);
+      o.connect(g).connect(AC.destination); o.start(now + d); o.stop(now + d + 0.5);
+    });
+  } catch (e) {}
+}
+
+/* number line figure */
+function nl(lo, hi, dots, iq) {
+  const W = 620, H = 100, pad = 34, st = (W - 2 * pad) / (hi - lo), x = n => pad + (n - lo) * st;
+  const col = n => n > 0 ? "var(--blue)" : n < 0 ? "var(--red)" : "var(--soft)";
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${iq ? `Number line graph: ${iq[2] ? "closed" : "open"} dot at ${iq[0]}, arrow to the ${iq[1] === "r" ? "right" : "left"}` : `Number line with dots at ${dots.join(", ")}`}"><line x1="12" y1="40" x2="${W - 12}" y2="40" stroke="currentColor" stroke-width="3"/>`;
+  s += `<path d="M6 40 L20 32 L20 48Z M${W - 6} 40 L${W - 20} 32 L${W - 20} 48Z" fill="currentColor"/>`;
+  for (let n = lo; n <= hi; n++) s += `<line x1="${x(n)}" y1="32" x2="${x(n)}" y2="48" stroke="currentColor" stroke-width="2.5"/><text x="${x(n)}" y="76" text-anchor="middle" font-size="18" font-weight="500" fill="${col(n)}">${n < 0 ? "−" + -n : n}</text>`;
+  dots.forEach(n => s += `<circle cx="${x(n)}" cy="40" r="10" fill="${col(n)}"/>`);
+  if (iq) { /* inequality graph: [value, "l" | "r", closed] */
+    const [v, d, closed] = iq, end = d === "r" ? W - 16 : 16;
+    s += `<line x1="${x(v)}" y1="40" x2="${end}" y2="40" stroke="var(--green)" stroke-width="8"/>`;
+    s += d === "r" ? `<path d="M${W - 4} 40 L${W - 24} 28 L${W - 24} 52Z" fill="var(--green)"/>` : `<path d="M4 40 L24 28 L24 52Z" fill="var(--green)"/>`;
+    s += `<circle cx="${x(v)}" cy="40" r="11" fill="${closed ? "var(--green)" : "var(--card)"}" stroke="var(--green)" stroke-width="4"/>`;
+  }
+  return s + "</svg>";
+}
+
+function header(active) {
+  $("#nav-home").classList.toggle("on", active === "home");
+  UNITS.forEach(({ n }) => $("#nav-u" + n).classList.toggle("on", active === "u" + n));
+  $("#nav-tr").classList.toggle("on", active === "tr");
+  $("#starCount").textContent = starTotal(); $("#awCount").textContent = awardCount();
+}
+const nextLesson = () => !PUB.length ? null : PUB.find(l => lessonOpen(l) && !lessonDone(l)) || PUB[PUB.length - 1];
+const lvlTag = (l, i) => `<span class="tag ${S.passed[qk(l, i)] ? "done" : ""}">${LEVELS[i].icon} ${LEVELS[i].short}${S.passed[qk(l, i)] ? " ✓" : ""}</span>`;
+const lessonPct = l => [0, 1].filter(i => S.passed[qk(l, i)]).length / 2 * 100;
+
+/* ------------------------------------------------ home */
+function viewHome() {
+  header("home");
+  const nx = nextLesson(), first = LESSONS[0], allDone = PUB.length > 0 && PUB.every(lessonDone);
+  const modCard = m => {
+    const ls = LESSONS.filter(l => l.unit === m.n), done = ls.filter(lessonDone).length;
+    return m.open ? `<a class="mod" href="#unit-${m.n}"><span class="num">${m.n}</span><h3>${esc(m.title)}</h3><span>${done} of ${ls.length} lessons done</span><div class="bar"><i style="width:${ls.length ? done / ls.length * 100 : 0}%"></i></div></a>`
+      : `<div class="mod locked"><span class="num">${m.n}</span><h3>${esc(m.title)}</h3><span>🔒 Coming soon</span></div>`;
+  };
+  $("#app").innerHTML = `
+  <section class="hero"><div class="wrap">
+    <div style="padding-bottom:34px"><h1>Hello, Grade 5!</h1><p>Watch the video, look at the slides, then pass the quizzes to unlock the next lesson.</p>
+    ${nx ? `<a class="btn" href="#lesson-${nx.id}">▶ ${allDone ? "Review" : "Start"} Lesson ${nx.id}</a>` : `<a class="btn" href="#unit-${first.unit}">See the lessons ▶</a>`}</div>
+    <div class="art"><div class="bubble">Let's learn some math!</div><img class="t" src="assets/teacher.png" alt="Cartoon of Mr. Ramsey waving"></div>
+  </div></section>
+  <div class="wrap">
+    ${nx ? `<div class="cont"><img src="${nx.poster}" alt=""><div class="grow"><small>${allDone ? "All posted lessons done!" : "Continue learning"}</small><h2>Lesson ${nx.id} · ${esc(nx.title)}</h2>
+      <div class="bar"><i style="width:${lessonPct(nx)}%"></i></div></div>
+      <a class="btn" href="#lesson-${nx.id}">Go ▶</a></div>` : `<div class="cont"><span class="soon">8-1</span><div class="grow"><small>Coming soon</small><h2>Lesson ${first.id} · ${esc(first.title)}</h2><span>Term 2 starts on ${opensOn(first).toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "long" })}.</span></div></div>`}
+    ${homeTrophies()}
+    <h2 class="sec-title">Term 2 Units</h2>
+    <div class="mods">${UNITS.map(modCard).join("")}</div>
+  </div>`;
+}
+
+/* ------------------------------------------------ unit */
+function viewUnit(n) {
+  header("u" + n);
+  const m = UNITS.find(x => x.n === n);
+  if (!m || !m.open) return viewHome();
+  const ls = LESSONS.filter(l => l.unit === n), pub = ls.filter(l => l.published);
+  const row = l => {
+    if (!l.published) return `<div class="lrow locked"><div class="ph">🔒</div><div><h3>Lesson ${l.id} · ${esc(l.title)}</h3><span>Coming soon · Week ${l.week || ""}</span></div><span></span></div>`;
+    const open = lessonOpen(l), d = lessonDone(l);
+    const tags = `<span class="tag">🎬 Video</span><span class="tag">🖼 Slides</span>` + [0, 1, 2].map(i => lvlTag(l, i)).join("") + (trophy(l) ? `<span class="tag done">🏆 Trophy</span>` : "");
+    const isNew = open && PUB.indexOf(l) > 0 && !S.reach[l.id];
+    return `<div class="lrow ${open ? "" : "locked"}"><img src="${l.poster}" alt=""><div><h3>Lesson ${l.id} · ${esc(l.title)}${isNew ? `<span class="new">NEW!</span>` : ""}</h3><div class="tags">${tags}</div></div>
+      ${open ? `<a class="btn" href="#lesson-${l.id}">${d ? "Review" : "Start"} ▶</a>` : `<span>🔒 Opens ${fmtDate(opensOn(l))}<br><small>or finish the lesson before</small></span>`}</div>`;
+  };
+  $("#app").innerHTML = `<section class="mhead"><div class="wrap"><small>Unit ${n} · Book pages ${m.pages}</small><h1>${esc(m.title)}</h1></div></section>
+  <div class="wrap"><div class="glance"><div><b>${ls.length}</b>lessons</div><div><b>${pub.length}</b>ready now</div><div><b>${ls.filter(lessonDone).length}</b>finished</div><div><b>${pub.filter(trophy).length}</b>🏆 trophies</div></div>
+  <div class="lessons">${ls.map(row).join("")}</div></div>`;
+}
+
+/* ------------------------------------------------ lesson (step by step) */
+const STEPS = ["Watch", "Slides", "Key words", "Warm-Up", "Test Ready", "Boss Level"];
+let L = null, step = 0, run = null, back = null;   /* run = current quiz state; back = return-to-question info */
+
+function stepOpen(i) {
+  const reach = S.reach[L.id] || 0;
+  if (i <= 2) return i <= Math.max(reach, 0) || i === 0;
+  if (i === 3) return reach >= 3;
+  return !!S.passed[qk(L, i - 4)];
+}
+function stepDone(i) { return i >= 3 ? !!S.passed[qk(L, i - 3)] : (S.reach[L.id] || 0) > i; }
+
+function viewLesson(id) {
+  const l = LESSONS.find(x => x.id === id);
+  if (!l || !l.published) return viewHome();
+  if (!lessonOpen(l)) return viewUnit(l.unit);
+  header("u" + l.unit);
+  if (!L || L.id !== l.id) { L = l; run = null; back = null; const r = S.reach[l.id] || 0; step = r >= 3 ? (S.passed[qk(l, 0)] ? (S.passed[qk(l, 1)] ? 5 : 4) : 3) : r; }
+  $("#app").innerHTML = `<section class="mhead"><div class="wrap"><small><a href="#unit-${l.unit}">Unit ${l.unit}</a> · Book pages ${l.pages}</small><h1>Lesson ${l.id} · ${esc(l.title)}</h1></div></section>
+  <div class="wrap"><div class="steps" id="steps" role="tablist" aria-label="Lesson steps"></div><div class="stage" id="stage"></div></div>`;
+  renderStep();
+}
+
+function renderSteps() {
+  $("#steps").innerHTML = STEPS.map((s, i) => {
+    const lv = i >= 3 ? LEVELS[i - 3] : null, open = stepOpen(i), done = stepDone(i);
+    return `<button class="step ${lv ? lv.color : ""} ${i === step ? "on" : ""} ${done ? "ok" : ""}" data-s="${i}" ${open ? "" : "disabled"} role="tab" aria-selected="${i === step}">
+      <span class="n">${done ? "✓" : open ? (lv ? lv.icon : i + 1) : "🔒"}</span>${s}${i === 5 && trophy(L) ? " 🏆" : ""}</button>`;
+  }).join("");
+  document.querySelectorAll(".step").forEach(b => b.onclick = () => { step = +b.dataset.s; back = null; renderStep(); });
+}
+
+function goStep(i) { step = i; S.reach[L.id] = Math.max(S.reach[L.id] || 0, i); save(); renderStep(); $("#steps").scrollIntoView({ behavior: "smooth" }); }
+const nextBtn = (label, to) => `<div class="nav2"><span>${step > 0 ? `<button class="btn alt" id="prevStep">◀ Back</button>` : ""}</span><button class="btn" id="nextStep" data-to="${to}">${label} ▶</button></div>`;
+
+function renderStep(opts = {}) {
+  renderSteps();
+  const st = $("#stage"), l = L;
+  const backBar = back ? `<div class="backq"><span>You are looking at the example for your question.</span><button class="btn" id="backQ">◀ Back to my question</button></div>` : "";
+  if (step === 0) {
+    st.innerHTML = `${backBar}<h2>Step 1 · Watch the video</h2><div class="ican"><b>I can</b> ${fx(l.ican.replace(/^I can /, ""))}</div>
+      <video id="vid" controls preload="metadata" playsinline poster="${l.poster}" src="${l.video}"></video>${back ? "" : nextBtn("Next: Slides", 1)}`;
+    if (opts.t !== undefined) { const v = $("#vid"); const go = () => { v.currentTime = opts.t; v.play().catch(() => {}); }; v.readyState ? go() : v.addEventListener("loadedmetadata", go, { once: true }); }
+  } else if (step === 1) {
+    st.innerHTML = `${backBar}<h2>Step 2 · Lesson slides</h2>
+      <div class="deck" id="deck" tabindex="0" aria-label="Lesson slides">${l.slides.map((s, i) => `<img src="${s}" alt="Slide ${i + 1}">`).join("")}</div>
+      <div class="deckbar"><span class="count" id="cnt">Slide 1 of ${l.slides.length}</span><button class="btn alt" id="prev" aria-label="Previous slide">◀</button><button class="btn alt" id="next" aria-label="Next slide">▶</button><a class="btn alt" href="${l.pdf}" target="_blank" rel="noopener">PDF</a></div>
+      ${back ? "" : nextBtn("Next: Key words", 2)}`;
+    const deck = $("#deck"), n = l.slides.length;
+    const idx = () => Math.round(deck.scrollLeft / (deck.clientWidth + 12));
+    const go = (i, sm = true) => deck.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * (deck.clientWidth + 12), behavior: sm ? "smooth" : "auto" });
+    $("#prev").onclick = () => go(idx() - 1); $("#next").onclick = () => go(idx() + 1);
+    deck.onscroll = () => $("#cnt").textContent = `Slide ${idx() + 1} of ${n}`;
+    deck.onkeydown = e => { if (e.key === "ArrowRight") go(idx() + 1); if (e.key === "ArrowLeft") go(idx() - 1); };
+    if (opts.slide) requestAnimationFrame(() => { go(opts.slide - 1, false); $("#cnt").textContent = `Slide ${opts.slide} of ${n}`; });
+  } else if (step === 2) {
+    st.innerHTML = `<h2>Step 3 · Key words &amp; notes</h2>
+      <table class="words"><thead><tr><th>Word</th><th>Arabic</th><th>Meaning</th></tr></thead><tbody>${l.words.map(w => `<tr><td><b>${fx(w[0])}</b></td><td class="ar">${esc(w[1])}</td><td>${fx(w[2])}</td></tr>`).join("")}</tbody></table>
+      <ul class="notes">${l.notes.map(n => `<li>${fx(n)}</li>`).join("")}</ul>${nextBtn("Start Level 1: Warm-Up", 3)}`;
+  } else {
+    renderQuiz(step - 3);
+  }
+  const ns = $("#nextStep"); if (ns) ns.onclick = () => goStep(+ns.dataset.to);
+  const ps = $("#prevStep"); if (ps) ps.onclick = () => { step--; renderStep(); };
+  const bq = $("#backQ"); if (bq) bq.onclick = () => { step = back.step; back = null; renderStep(); };
+}
+
+
+/* help drawer: key words + slides without leaving the question */
+function openHelp(tab, slide) {
+  const l = L;
+  const words = `<table class="words"><thead><tr><th>Word</th><th>Arabic</th><th>Meaning</th></tr></thead><tbody>${l.words.map(w => `<tr><td><b>${fx(w[0])}</b></td><td class="ar">${esc(w[1])}</td><td>${fx(w[2])}</td></tr>`).join("")}</tbody></table><ul class="notes">${l.notes.map(n => `<li>${fx(n)}</li>`).join("")}</ul>`;
+  const slides = `<div class="deck" id="hdeck" tabindex="0">${l.slides.map((s, i) => `<img src="${s}" alt="Slide ${i + 1}">`).join("")}</div>
+    <div class="deckbar"><span class="count" id="hcnt">Slide 1 of ${l.slides.length}</span><button class="btn alt" id="hprev" aria-label="Previous slide">◀</button><button class="btn alt" id="hnext" aria-label="Next slide">▶</button></div>`;
+  $("#drwBody").innerHTML = `<div class="top"><button class="tabb ${tab === "w" ? "on" : ""}" data-t="w">🔤 Key words</button><button class="tabb ${tab === "s" ? "on" : ""}" data-t="s">🖼 Slides</button>
+    <button class="btn" id="drwClose" style="margin-left:auto">Back to my question ▶</button></div>${tab === "w" ? words : slides}`;
+  $("#drw").classList.add("open");
+  document.querySelectorAll(".tabb").forEach(b => b.onclick = () => openHelp(b.dataset.t));
+  $("#drwClose").onclick = closeHelp;
+  if (tab === "s") {
+    const deck = $("#hdeck"), n = l.slides.length, idx = () => Math.round(deck.scrollLeft / (deck.clientWidth + 12));
+    const go = (i, sm = true) => deck.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * (deck.clientWidth + 12), behavior: sm ? "smooth" : "auto" });
+    $("#hprev").onclick = () => go(idx() - 1); $("#hnext").onclick = () => go(idx() + 1);
+    deck.onscroll = () => $("#hcnt").textContent = `Slide ${idx() + 1} of ${n}`;
+    deck.onkeydown = e => { if (e.key === "ArrowRight") go(idx() + 1); if (e.key === "ArrowLeft") go(idx() - 1); };
+    if (slide) requestAnimationFrame(() => { go(slide - 1, false); $("#hcnt").textContent = `Slide ${slide} of ${n}`; });
+  }
+  $("#drwClose").focus();
+}
+function closeHelp() { $("#drw").classList.remove("open"); }
+$("#drwShade").onclick = closeHelp;
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeHelp(); });
+
+/* ------------------------------------------------ quiz: one question at a time */
+function renderQuiz(lv) {
+  const l = L, qs = l.quizzes[lv], LV = LEVELS[lv];
+  if (!run || run.lv !== lv) run = { lv, i: 0, picks: [] };
+  const st = $("#stage");
+  const dots = qs.map((_, i) => `<i class="${run.picks[i] === undefined ? "" : run.picks[i] === qs[i].a ? "r" : "w"} ${i === run.i && run.i < qs.length ? "c" : ""}"></i>`).join("");
+  const head = `<div class="lvl ${LV.color}"><span style="font-size:26px">${LV.icon}</span><span><b>${LV.name}</b><br>${esc(LV.note)}</span><span class="dots">${dots}</span></div>`;
+  if (run.i >= qs.length) return renderResult(lv, head);
+  const q = qs[run.i], pick = run.picks[run.i], answered = pick !== undefined;
+  const isFig = typeof q.o[0] === "object";
+  const optHtml = q.o.map((o, j) => {
+    const cls = answered ? (j === q.a ? "right" : j === pick ? "wrong" : "") : "";
+    const body = isFig ? nl(...o.fig) : fx(o);
+    return `<button class="opt ${cls}" data-j="${j}" ${answered ? "disabled" : ""}><span class="L">${String.fromCharCode(65 + j)}</span><span style="flex:1">${body}</span></button>`;
+  }).join("");
+  let fb = "";
+  if (answered) {
+    const ok = pick === q.a, last = run.i === qs.length - 1;
+    fb = `<div class="fb"><b class="${ok ? "r" : "w"}">${ok ? "Correct!" : "Not quite."}</b> ${fx(q.why)} <small>(Book p. ${q.p})</small>
+      <div class="row"><button class="btn alt" id="seeEx">📖 See the example: ${fx(q.ex[1])}</button><button class="btn alt" id="watch">▶ Watch that part</button>
+      <button class="btn" id="nextQ" style="margin-left:auto">${last ? "See my score" : "Next question"} ▶</button></div></div>`;
+  }
+  st.innerHTML = `${head}<div class="helpbar"><span style="align-self:center;font-weight:500;color:var(--soft)">Need help?</span><button class="btn alt" id="hW">🔤 Key words</button><button class="btn alt" id="hS">🖼 Slides</button></div><div class="qn" style="font-weight:600;color:var(--accent)">Question ${run.i + 1} of ${qs.length}${(run.streak || 0) >= 2 ? `<span class="combo">🔥 ${run.streak} in a row</span>` : ""}</div><p class="qtext">${fx(q.q)}</p>
+    ${q.fig ? `<div class="qfig">${nl(...q.fig)}</div>` : ""}<div class="opts ${isFig ? "figs" : ""}">${optHtml}</div>${fb}`;
+  document.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    const ok = +b.dataset.j === q.a;
+    run.picks[run.i] = +b.dataset.j; run.streak = ok ? (run.streak || 0) + 1 : 0;
+    if (ok) snd("coin", run.streak); else beep("wrong");
+    renderQuiz(lv);
+    const nb = document.querySelector(`.opt[data-j="${b.dataset.j}"]`);
+    if (ok) floatText(nb, run.streak >= 2 ? `${run.streak} in a row! 🔥` : ["Nice! ⭐", "Great! ⭐", "Yes! ⭐"][run.i % 3]);
+    else { nb.classList.add("shake"); floatText(nb, "Oops! Check the example 📖", "var(--red)"); }
+  });
+  $("#hW").onclick = () => openHelp("w");
+  $("#hS").onclick = () => openHelp("s", answered ? q.ex[0] : 1);
+  if (answered) {
+    $("#nextQ").onclick = () => { run.i++; renderQuiz(lv); $("#steps").scrollIntoView({ behavior: "smooth" }); };
+    $("#seeEx").onclick = () => openHelp("s", q.ex[0]);
+    $("#watch").onclick = () => { back = { step }; step = 0; renderStep({ t: q.t }); };
+  }
+}
+
+function renderResult(lv, head) {
+  const l = L, qs = l.quizzes[lv], key = qk(l, lv);
+  const score = run.picks.filter((p, i) => p === qs[i].a).length, pass = score >= PASS;
+  const first = pass && !run.saved;
+  if (first) { S.passed[key] = true; S.best[key] = Math.max(S.best[key] || 0, score); save(); run.saved = true; }
+  const nxt = PUB[PUB.indexOf(l) + 1];
+  let msg, buttons = "";
+  if (!pass) {
+    msg = `<p>You need ${PASS} out of 5 to pass. Look at the examples for the questions you missed, then try again. You can do it!</p>`;
+  } else if (lv === 0) {
+    msg = `<p><b>${score === 5 ? "Perfect!" : "You passed!"}</b> Level 2 · Test Ready is unlocked. These questions are like your test!</p>`;
+    buttons = `<button class="btn" id="goLv" data-to="4">Next: 🟡 Level 2 · Test Ready ▶</button>`;
+  } else if (lv === 1) {
+    msg = `<p><b>Lesson complete!</b> ${nxt ? `Lesson ${nxt.id} is unlocked.` : ""} Want the trophy? Beat the Boss Level!</p>`;
+    buttons = `<button class="btn" id="goLv" data-to="5">Fight the 🔴 Boss Level ▶</button>` + (nxt ? `<a class="btn alt" href="#lesson-${nxt.id}">Next lesson ▶</a>` : `<a class="btn alt" href="#unit-${l.unit}">Back to Unit ${l.unit}</a>`);
+  } else {
+    msg = `<p style="font-size:44px;margin:4px">🏆</p><p><b>You won the trophy for Lesson ${l.id}!</b></p>`;
+    buttons = nxt ? `<a class="btn" href="#lesson-${nxt.id}">Next lesson ▶</a>` : `<a class="btn" href="#unit-${l.unit}">Back to Unit ${l.unit}</a>`;
+  }
+  $("#stage").innerHTML = `${head}<div class="result">${pass ? `<div style="font-size:64px">${AWARDS[lv].e}</div>` : ""}<div class="big">${score} / 5</div>${pass ? `<div class="st">${"⭐".repeat(score)}</div>` : ""}${msg}
+    <div class="row" style="justify-content:center">${buttons}<button class="btn ${pass ? "alt" : ""}" id="again">Try again</button></div></div>`;
+  renderSteps(); $("#starCount").textContent = starTotal();
+  $("#again").onclick = () => { run = null; renderQuiz(lv); };
+  const g = $("#goLv"); if (g) g.onclick = () => { run = null; step = +g.dataset.to; renderStep(); };
+  if (first) {
+    const m = UNITS.find(x => x.n === l.unit);
+    const wasChamp = S.champ && S.champ[m.n], isChamp = champ(m);
+    celebrate(lv, score, l, isChamp && !wasChamp ? () => { S.champ = S.champ || {}; S.champ[m.n] = true; save(); champion(m); } : null);
+  }
+  else if (!pass) beep("wrong");
+}
+
+/* ---------------- gamification ---------------- */
+const AWARDS = [{ e: "🥉", n: "Bronze medal" }, { e: "🥈", n: "Silver medal" }, { e: "🏆", n: "Gold trophy" }];
+const RANKS = [[0, "🐣", "Rookie"], [10, "🧭", "Explorer"], [30, "⭐", "Math Star"], [60, "🦁", "Champion"], [100, "👑", "Legend"]];
+const champ = m => { const ls = LESSONS.filter(l => l.unit === m.n); return ls.length > 0 && ls.every(l => l.published && [0, 1, 2].every(i => S.passed[qk(l, i)])); };
+const awardCount = () => PUB.reduce((a, l) => a + [0, 1, 2].filter(i => S.passed[qk(l, i)]).length, 0);
+function rankOf(st) { let r = RANKS[0], nx = null; for (let i = 0; i < RANKS.length; i++) { if (st >= RANKS[i][0]) { r = RANKS[i]; nx = RANKS[i + 1] || null; } } return { r, nx }; }
+function tone(f, d, len, type = "sine", vol = 0.2) {
+  const now = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, now + d);
+  g.gain.setValueAtTime(0.0001, now + d); g.gain.exponentialRampToValueAtTime(vol, now + d + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, now + d + len);
+  o.connect(g).connect(AC.destination); o.start(now + d); o.stop(now + d + len + 0.05);
+}
+function snd(kind, n = 0) {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (kind === "coin") { const b = 880 * Math.pow(2, Math.min(n, 6) / 12); tone(b, 0, 0.12, "square", 0.08); tone(b * 1.5, 0.07, 0.25, "square", 0.08); }
+    if (kind === "fanfare") {
+      [[523, 0, .18], [659, .16, .18], [784, .32, .18], [1047, .5, .5], [784, .78, .14], [1047, .92, .7]].forEach(([f, d, l]) => { tone(f, d, l, "triangle", .22); tone(f / 2, d, l, "sine", .12); });
+    }
+    if (kind === "big") {
+      [[392, 0, .2], [523, .18, .2], [659, .36, .2], [784, .54, .25], [659, .8, .12], [784, .92, .12], [1047, 1.06, 1.2]].forEach(([f, d, l]) => { tone(f, d, l, "sawtooth", .07); tone(f, d, l, "triangle", .2); tone(f * 1.25, d, l, "sine", .08); });
+      cheer(1.0);
+    }
+    if (kind === "boom") { const now = AC.currentTime, len = 0.5, buf = AC.createBuffer(1, AC.sampleRate * len, AC.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+      const s = AC.createBufferSource(), g = AC.createGain(), f = AC.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 1200; g.gain.value = 0.35;
+      s.buffer = buf; s.connect(f).connect(g).connect(AC.destination); s.start(now); }
+  } catch (e) {}
+}
+function cheer(at) {   /* crowd cheer + claps from filtered noise */
+  const now = AC.currentTime + at, len = 2.6, buf = AC.createBuffer(1, AC.sampleRate * len, AC.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) { const t = i / AC.sampleRate; d[i] = (Math.random() * 2 - 1) * Math.min(1, t * 3) * Math.max(0, 1 - t / len) * (0.7 + 0.3 * Math.sin(t * 23)); }
+  for (let k = 0; k < 26; k++) { const s0 = Math.floor((Math.random() * (len - 0.3)) * AC.sampleRate); for (let i = 0; i < 900; i++) d[s0 + i] += (Math.random() * 2 - 1) * Math.pow(1 - i / 900, 4) * 1.4; }
+  const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); f.type = "bandpass"; f.frequency.value = 1500; f.Q.value = 0.6; g.gain.value = 0.22;
+  s.buffer = buf; s.connect(f).connect(g).connect(AC.destination); s.start(now);
+}
+function floatText(el, txt, color) {
+  const r = el.getBoundingClientRect(), f = document.createElement("div");
+  f.className = "float"; f.textContent = txt; if (color) f.style.color = color;
+  f.style.left = (r.left + r.width / 2) + "px"; f.style.top = (r.top - 10) + "px";
+  document.body.appendChild(f); setTimeout(() => f.remove(), 1200);
+}
+function fireworks(bursts = 6) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = $("#conf"), c = cv.getContext("2d"); cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ["#ffd75a", "#ff7b72", "#6fb0ee", "#7fd27f", "#ffffff", "#e2a27a"], P = [];
+  for (let b = 0; b < bursts; b++) setTimeout(() => {
+    const x = cv.width * (0.15 + Math.random() * 0.7), y = cv.height * (0.15 + Math.random() * 0.4), col = cols[Math.floor(Math.random() * cols.length)];
+    for (let i = 0; i < 70; i++) { const a = Math.random() * 6.283, s = 2 + Math.random() * 5; P.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 60 + Math.random() * 30, c: col }); }
+    snd("boom");
+  }, b * 380);
+  let f = 0;
+  (function tick() {
+    c.clearRect(0, 0, cv.width, cv.height);
+    P.forEach(p => { if (p.life-- <= 0) return; p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.vx *= 0.985; c.globalAlpha = Math.min(1, p.life / 40); c.fillStyle = p.c; c.beginPath(); c.arc(p.x, p.y, 3, 0, 6.283); c.fill(); });
+    c.globalAlpha = 1;
+    if (++f < bursts * 24 + 110) requestAnimationFrame(tick); else c.clearRect(0, 0, cv.width, cv.height);
+  })();
+}
+function celebrate(lv, score, l, done) {
+  const A = AWARDS[lv], big = lv === 2;
+  const title = big ? "TROPHY UNLOCKED!" : lv === 1 ? "Silver medal!" : "Bronze medal!";
+  const sub = big ? `You beat the Boss Level of Lesson ${l.id}! Your trophy is in the Trophy Room.`
+    : lv === 1 ? `Lesson ${l.id} complete! Now go for the trophy 🏆` : `Warm-Up passed! Level 2 · Test Ready is unlocked.`;
+  $("#celBox").innerHTML = `<div class="award ${big ? "wiggle" : ""}">${A.e}</div><h2 id="celT">${title}</h2><p>${esc(sub)}<br>${"⭐".repeat(score)}</p><button class="btn" id="celOk">Awesome! ▶</button>`;
+  $("#cel").classList.add("open");
+  snd(big ? "big" : "fanfare");
+  setTimeout(() => fireworks(big ? 9 : 4), 500); if (!big) confetti();
+  const ok = $("#celOk"); setTimeout(() => ok.focus(), 1200);
+  ok.onclick = () => { $("#cel").classList.remove("open"); done && done(); };
+}
+
+function champion(m) {
+  $("#celBox").innerHTML = `<div class="award wiggle">🎖️</div><h2 id="celT">UNIT CHAMPION!</h2><p>You won every award in Unit ${m.n}. You are a math legend!</p><button class="btn" id="celOk">Amazing! ▶</button>`;
+  $("#cel").classList.add("open"); snd("big"); setTimeout(() => fireworks(12), 400);
+  $("#celOk").onclick = () => $("#cel").classList.remove("open");
+}
+
+/* home trophy case */
+function homeTrophies() {
+  const { r } = rankOf(starTotal());
+  const n = LESSONS.length;
+  const metals = ["#d08a4e", "#cfd6dc", "#f3c75a"];
+  const plq = (e, label, got, tot, m) => `<div class="plq${got ? "" : " zero"}" style="--m:${m}"><div class="e">${e}</div><div class="c">${got}<span> / ${tot}</span></div><div class="l">${label}</div><div class="pb"><i style="width:${tot ? got / tot * 100 : 0}%"></i></div></div>`;
+  const open = UNITS.filter(m => m.open);
+  const champs = open.filter(m => S.champ && S.champ[m.n] || champ(m)).length;
+  return `<a class="tcase" href="#trophies" aria-label="Open my Trophy Room">
+    <div class="rk"><div class="ring">${r[1]}</div><b>${esc(r[2])}</b><small>⭐ ${starTotal()} stars</small></div>
+    <div class="plaques">${AWARDS.map((a, i) => plq(a.e, ["Bronze medals", "Silver medals", "Gold trophies"][i], PUB.filter(l => S.passed[qk(l, i)]).length, n, metals[i])).join("")}${plq("🎖️", "Champion badges", champs, open.length, "#e98b6d")}</div>
+    <span class="go">Trophy Room ▶</span></a>`;
+}
+
+/* trophy room */
+function viewTrophies() {
+  header("tr");
+  const st = starTotal(), { r, nx } = rankOf(st);
+  const pct = nx ? (st - r[0]) / (nx[0] - r[0]) * 100 : 100;
+  const shelf = m => {
+    const ls = LESSONS.filter(l => l.unit === m.n);
+    const c = champ(m);
+    return `<div class="shelf"><h3>Unit ${m.n} · ${esc(m.title)}</h3><div class="mini" style="margin-bottom:12px"><span class="aw" style="${c ? "" : "filter:grayscale(1);opacity:.3"}">🎖️</span><b>${c ? "Unit Champion!" : "Unit Champion badge"}</b><small>${c ? "You won every award in this unit." : "Win all 3 awards in every lesson to earn it."}</small></div><div class="slots">${ls.map(l => `<div class="slot"><div class="aw">${AWARDS.map((a, i) => `<span class="${l.published && S.passed[qk(l, i)] ? "" : "off"}" title="${a.n}">${a.e}</span>`).join("")}</div><b>Lesson ${l.id}</b><small>${esc(l.title)}</small></div>`).join("")}</div></div>`;
+  };
+  $("#app").innerHTML = `<section class="mhead"><div class="wrap"><small>Collect them all!</small><h1>🏆 My Trophy Room</h1></div></section>
+  <div class="wrap"><div class="rank"><span class="badge">${r[1]}</span><div class="grow"><small>My rank</small><h2>${r[2]}</h2>
+    <div class="bar" style="margin:8px 0"><i style="width:${pct}%"></i></div><span>${nx ? `${st} ⭐ · ${nx[0] - st} more stars to become <b>${nx[2]}</b> ${nx[1]}` : `${st} ⭐ · You are a Legend!`}</span></div>
+    <div><b style="font-size:28px">${awardCount()}</b> awards</div></div>
+    <p>🥉 Pass Warm-Up · 🥈 Pass Test Ready · 🏆 Beat the Boss Level · 🎖️ Get all 3 in every lesson of a unit</p>
+    ${UNITS.filter(m => m.open).map(shelf).join("")}</div>`;
+}
+
+/* confetti */
+function confetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = $("#conf"), c = cv.getContext("2d"); cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ["#a55f34", "#d9a521", "#2a9d8f", "#1e6fb8", "#c62828"];
+  const P = Array.from({ length: 120 }, () => ({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * 0.5, vx: (Math.random() - 0.5) * 3, vy: 2 + Math.random() * 3, r: 4 + Math.random() * 5, c: cols[Math.floor(Math.random() * 5)], a: Math.random() * 6 }));
+  let f = 0;
+  (function tick() {
+    c.clearRect(0, 0, cv.width, cv.height);
+    P.forEach(p => { p.x += p.vx; p.y += p.vy; p.a += 0.1; c.fillStyle = p.c; c.save(); c.translate(p.x, p.y); c.rotate(p.a); c.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); c.restore(); });
+    if (++f < 150) requestAnimationFrame(tick); else c.clearRect(0, 0, cv.width, cv.height);
+  })();
+}
+
+/* router */
+function route() {
+  const h = location.hash.slice(1) || "home";
+  let m;
+  if ((m = h.match(/^unit-(\d+)$/))) viewUnit(+m[1]);
+  else if ((m = h.match(/^lesson-(\d+-\d+)$/))) viewLesson(m[1]);
+  else if (h === "trophies") viewTrophies();
+  else viewHome();
+  window.scrollTo(0, 0);
+}
+addEventListener("hashchange", route);
+route();
+}
+</script>
+</body>
+</html>
