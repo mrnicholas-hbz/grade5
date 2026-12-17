@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grade 5 Math · Hamdan Bin Zayed School</title>
-<meta name="claude:search" content="A class website for Grade 5 Math students. Students watch short lesson videos with a cartoon teacher, click through lesson slides, learn key words in English and Arabic, and take three quizzes per lesson that unlock the next lesson. Charcoal and terracotta school colors with big friendly buttons, stars and a progress tracker; no logins.">
+<meta name="claude:search" content="A class website for Grade 5 Math students. Students watch short lesson videos with a cartoon teacher, click through lesson slides, learn key words in English and Arabic, and take three quizzes per lesson that unlock the next lesson. Charcoal and terracotta school colors with big friendly buttons, stars, badges and a private login code for each student; no names.">
 <link rel="icon" href="assets/logo_small.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
@@ -48,7 +48,7 @@ nav a.on{background:var(--pill);color:var(--deep)}
  <div class="wrap">
   <a class="brand" href="#home"><img src="assets/logo_small.png" alt="Hamdan Bin Zayed School logo"><span><b>Grade 5 Math</b><small>Hamdan Bin Zayed School</small></span></a>
   <nav><a href="#home" id="nav-home">Home</a><a href="#unit-8" id="nav-u8"><span class="nl">Unit </span><span class="ns">U</span>8</a><a href="#unit-9" id="nav-u9"><span class="nl">Unit </span><span class="ns">U</span>9</a><a href="#unit-10" id="nav-u10"><span class="nl">Unit </span><span class="ns">U</span>10</a><a href="#trophies" id="nav-tr">🏆<span class="nl"> Trophies</span></a></nav>
-  <span class="chips"><span class="stars" title="Your stars">⭐ <span id="starCount">0</span></span><a class="stars" href="#trophies" title="Your awards" style="text-decoration:none">🏆 <span id="awCount">0</span></a></span>
+  <span class="chips"><span id="who"></span><span class="stars" title="Your stars">⭐ <span id="starCount">0</span></span><a class="stars" href="#trophies" title="Your awards" style="text-decoration:none">🏆 <span id="awCount">0</span></a></span>
  </div>
 </header>
 
@@ -58,7 +58,7 @@ nav a.on{background:var(--pill);color:var(--deep)}
 footer{margin-top:60px;border-top:6px solid var(--terra);background:var(--deep);color:#fff;padding:26px 0;font-size:15px}
 footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 </style>
-<footer><div class="wrap"><span>Made by Mr. Ramsey for HBZ Grade 5 Math students. No logins. No personal data is collected. Progress is saved in this browser on this device.</span><span>Lessons follow Reveal Math Grade 5, Volume 2.</span></div></footer>
+<footer><div class="wrap"><span id="foot">Made by Mr. Ramsey for HBZ Grade 5 Math students.</span><span>Lessons follow Reveal Math Grade 5, Volume 2.</span></div></footer>
 
 <style>
 /* home */
@@ -229,6 +229,51 @@ table.words{width:100%;border-collapse:collapse;font-size:17px}
 .tcase .go{background:#f3c75a;color:#2c1c14;border-radius:99px;padding:10px 18px;font-weight:700;white-space:nowrap}
 @media (max-width:640px){.tcase .rk{width:100%}.tcase .plaques{grid-template-columns:repeat(2,1fr)}.tcase .go{width:100%;text-align:center}}
 </style>
+<style>
+/* login */
+#who{display:contents}
+.me{background:var(--terra);color:#fff;border:0;border-radius:999px;padding:6px 14px;font-weight:600;min-height:44px}
+.login{background:var(--card);color:var(--ink);border-radius:26px;padding:24px;margin:26px 0 34px;box-shadow:0 8px 0 var(--tan)}
+.login h2{font-size:28px;color:var(--dark);margin-bottom:4px}
+.login>p{margin:0 0 16px;color:var(--soft)}
+.classes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cls{border:4px solid var(--tan);background:var(--bg);color:var(--ink);border-radius:22px;padding:0 0 16px;text-align:center;overflow:hidden;transition:transform .15s}
+.cls:hover{border-color:var(--accent);transform:translateY(-3px)}
+.cls svg{display:block;width:100%;height:120px}
+.cls b{display:block;font-size:34px;line-height:1.1;margin-top:12px;color:var(--accent)}
+.cls span{font-size:20px;font-weight:500}
+.cls small{display:block;color:var(--soft);padding:2px 12px 0}
+.codef{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch}
+.codef input{flex:1 1 260px;font:600 28px/1.2 Lexend,sans-serif;letter-spacing:2px;text-transform:uppercase;text-align:center;border:4px solid var(--tan);border-radius:18px;padding:12px;background:var(--bg);color:var(--ink);min-height:68px}
+.codef input::placeholder{color:var(--soft);opacity:.6;font-weight:400}
+.codef input:focus{outline:0;border-color:var(--accent)}
+.codef .btn{min-height:68px;font-size:20px;padding:10px 30px}
+.lmsg{min-height:28px;margin:10px 0 0;font-weight:500;color:var(--red)}
+.safe{display:flex;gap:14px;background:var(--strip);border-radius:18px;padding:14px 18px;margin-top:16px;font-size:16px}
+.safe .i{font-size:30px;line-height:1.2}
+.safe b{color:var(--accent);font-size:18px}
+.safe ul{margin:4px 0 0;padding-left:20px}
+.tview{background:var(--gold);color:#2f2622;text-align:center;font-weight:500;padding:8px 16px}
+@media(max-width:560px){.cls svg{height:84px}.cls b{font-size:28px}.login{padding:18px}.safe .i{display:none}}
+/* badges */
+@media(max-width:860px){.badges{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:600px){.badges{grid-template-columns:repeat(2,minmax(0,1fr))!important}.bdg{padding:12px 8px}.bdg .md{width:88px;height:110px}.bdg b{font-size:16px}.bdg small{font-size:14px}}
+.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:30px}
+.bdg{background:var(--card);color:var(--ink);border:3px solid var(--tan);border-radius:22px;padding:16px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+.bdg .md{width:112px;height:140px}
+.bdg.off .md{filter:grayscale(1);opacity:.38}
+.bdg.got{border-color:var(--c);box-shadow:0 6px 0 var(--c)}
+.bdg.got:hover .md{animation:wig 1s ease-in-out}
+.bdg b{font-size:18px}.bdg small{color:var(--soft);line-height:1.4;font-size:15px}
+.bdg .pg{margin-top:auto;width:100%;font-size:14px;font-weight:600;color:var(--soft);padding-top:8px}
+.bdg .pg .bar{height:9px;margin-top:3px}
+.bdg.got .pg{color:var(--green)}
+.newb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.newb .md{width:150px;height:188px;animation:drop 1s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 12px 24px rgba(0,0,0,.5))}
+.newb.many .md{width:96px;height:120px}
+.team{background:linear-gradient(120deg,#43423f,#6a5a4e);color:#fff;border-radius:24px;padding:18px 22px;margin:0 0 30px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;box-shadow:0 8px 0 var(--terra)}
+.team .e{font-size:46px;line-height:1}.team .grow{flex:1 1 260px}.team h3{font-size:22px}.team .bar{background:rgba(255,255,255,.18);margin:8px 0}
+.team .n{font-size:30px;font-weight:600;color:#f3c75a}
+</style>
 <div class="celebrate" id="cel" role="dialog" aria-modal="true" aria-labelledby="celT"><div class="rays"></div><div class="cbox" id="celBox"></div></div>
 <style>
 /* help drawer */
@@ -246,7 +291,7 @@ table.words{width:100%;border-collapse:collapse;font-size:17px}
 <div class="drawer" id="drw" role="dialog" aria-modal="true" aria-label="Help"><div class="shade" id="drwShade"></div><div class="panel2" id="drwBody"></div></div>
 <canvas class="confetti" id="conf"></canvas>
 
-<script src="data.js?v=g5-2"></script>
+<script src="data.js?v=g5-3"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -258,10 +303,53 @@ const fx = s => esc(s).replace(/(\d+)?\{([^{}\/]+)\/([^{}\/]+)\}([.,:!?]?)/g, (_
 const PASS = 4;
 const PUB = LESSONS.filter(l => l.published);
 
-let S = { passed: {}, best: {}, reach: {} };
-try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
-S.reach = S.reach || {};
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+/* ------------------------------------------------ who is logged in
+   TRACKER_URL (data.js) is the web address of the private Google Sheet's script. Leave it "" to run the site with no logins.
+   This page never asks for a name. It sends only the class, the login code and the quiz progress. */
+const ICONS = { FALCON: "🦅", CAMEL: "🐪", LION: "🦁", TIGER: "🐯", PANDA: "🐼", KOALA: "🐨", FOX: "🦊", HORSE: "🐴", DOLPHIN: "🐬", OWL: "🦉", TURTLE: "🐢", RABBIT: "🐰", PENGUIN: "🐧", GIRAFFE: "🦒", ZEBRA: "🦓", SHARK: "🦈",
+  LEOPARD: "🐆", OTTER: "🦦", DEER: "🦌", WOLF: "🐺", PARROT: "🦜", PEACOCK: "🦚", FLAMINGO: "🦩", SWAN: "🦢", BEE: "🐝", DINO: "🦖", KANGAROO: "🦘", GECKO: "🦎", LLAMA: "🦙", DRAGON: "🐉", COBRA: "🐍", OCTOPUS: "🐙", TEACHER: "🧑‍🏫" };
+const LOGIN = !!TRACKER_URL, MEKEY = "g5_me";
+const getLS = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const setLS = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const blankS = () => ({ passed: {}, best: {}, reach: {}, vid: {}, top: {}, tries: {}, days: [], seen: [], back: 0 });
+let ME = LOGIN ? getLS(MEKEY) : null;   /* { c, k, name, teacher, given, team, dirty } */
+let guest = false;                        /* only after a failed connection: lessons open, nothing is tracked */
+const storeKey = () => !LOGIN ? KEY : ME && !ME.teacher ? `${KEY}:${ME.c}:${ME.name}` : null;
+const loadS = () => { const k = storeKey(), o = Object.assign(blankS(), k && getLS(k)); Object.keys(o.best).forEach(q => { if (o.best[q] >= 4) o.passed[q] = true; }); return o; };
+let S = loadS(), rev = 0, sending = false, timer = 0;
+const save = () => { const k = storeKey(); if (!k) return; setLS(k, S); if (ME) { rev++; ME.dirty = true; setLS(MEKEY, ME); clearTimeout(timer); timer = setTimeout(sync, 1200); } };
+const payload = a => JSON.stringify({ a, c: ME.c, k: ME.k, s: a === "save" ? { best: S.best, top: S.top, tries: S.tries, reach: S.reach, vid: S.vid, days: S.days, seen: S.seen, back: S.back } : undefined });
+async function call(body) {   /* text/plain keeps it a simple request, which Apps Script needs */
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 40000);
+  try { const r = await fetch(TRACKER_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body, signal: ctl.signal }); return await r.json(); } finally { clearTimeout(t); }
+}
+function take(r) {   /* join the saved progress with what is on this device: the best score always wins */
+  ["best", "top", "tries", "reach", "vid"].forEach(m => Object.entries(r.s[m] || {}).forEach(([k, v]) => { S[m][k] = Math.max(S[m][k] || 0, v); }));
+  ["days", "seen"].forEach(m => { S[m] = [...new Set([...S[m], ...(r.s[m] || [])])].sort(); });
+  S.back = S.back || r.s.back ? 1 : 0;
+  Object.keys(S.best).forEach(q => { if (S.best[q] >= PASS) S.passed[q] = true; });
+  ME.given = r.given; ME.team = r.team;
+  setLS(storeKey(), S); setLS(MEKEY, ME);
+}
+async function sync(a = "save") {
+  if (!ME || ME.teacher || sending) return;
+  sending = true; const me = ME, at = rev;
+  try {
+    const r = await call(payload(a));
+    if (ME !== me) return;
+    if (r.ok) { if (a === "save" && rev === at) me.dirty = false; take(r); counts(); checkBadges(); }
+    else if (r.err === "code" || r.err === "class") { logout(true); loginMsg("Your code has changed. Ask Mr. Ramsey for your new code."); }
+  } catch (e) { /* no internet: progress stays on this device and is sent later */ }
+  finally { sending = false; if (ME === me && me.dirty) { clearTimeout(timer); timer = setTimeout(sync, rev === at ? 30000 : 1200); } }
+}
+addEventListener("online", () => ME && ME.dirty && sync());
+addEventListener("pagehide", () => { if (ME && ME.dirty && !ME.teacher) try { navigator.sendBeacon(TRACKER_URL, payload("save")); } catch (e) {} });
+function logout(force) {
+  const go = () => { if (ME && !ME.dirty && storeKey()) setLS(storeKey(), null); ME = null; pick = null; S = blankS(); L = null; run = null; setLS(MEKEY, null); location.hash = "#home"; route(); };
+  if (force || !ME || ME.teacher || !ME.dirty) return go();
+  const me = ME, b = $("#outB"); if (b) { b.textContent = "Saving..."; b.disabled = true; }
+  call(payload("save")).then(r => { if (r.ok) me.dirty = false; }).catch(() => {}).finally(() => ME === me && go());   /* if the save fails, progress waits on this device for the next login */
+}
 
 const qk = (l, i) => `${l.id}-${i + 1}`;
 const lessonDone = l => l.published && S.passed[qk(l, 0)] && S.passed[qk(l, 1)];   /* Warm-Up + Test Ready */
@@ -269,7 +357,7 @@ const trophy = l => l.published && S.passed[qk(l, 2)];
 const opensOn = l => { const d = new Date(TERM_START + "T00:00:00"); d.setDate(d.getDate() + ((l.week || 1) - 1) * 7); return d; };
 const dateOpen = l => new Date() >= opensOn(l);
 const fmtDate = d => d.toLocaleDateString("en-US", { weekday: "short", day: "numeric", month: "short" });
-const lessonOpen = l => { if (!l.published) return false; const i = PUB.indexOf(l); return i === 0 || dateOpen(l) || lessonDone(PUB[i - 1]); };
+const lessonOpen = l => { if (!l.published) return false; if (ME && ME.teacher) return true; const i = PUB.indexOf(l); return i === 0 || dateOpen(l) || lessonDone(PUB[i - 1]); };
 const starTotal = () => Object.values(S.best).reduce((a, b) => a + b, 0);
 
 /* sounds */
@@ -311,8 +399,66 @@ function header(active) {
   $("#nav-home").classList.toggle("on", active === "home");
   UNITS.forEach(({ n }) => $("#nav-u" + n).classList.toggle("on", active === "u" + n));
   $("#nav-tr").classList.toggle("on", active === "tr");
-  $("#starCount").textContent = starTotal(); $("#awCount").textContent = awardCount();
+  counts();
 }
+function counts() {
+  $("#starCount").textContent = starTotal(); $("#awCount").textContent = awardCount() + gotBadges().length;
+  $("#who").innerHTML = ME ? `<button class="me" id="meB" aria-label="My login: ${esc(nice(ME.name))}">${ICONS[ME.name] || "⭐"} ${esc(nice(ME.name))}</button>` : "";
+  if (ME) $("#meB").onclick = openMe;
+  $("#foot").textContent = "Made by Mr. Ramsey for HBZ Grade 5 Math students. " + (LOGIN ? "We never ask for your name. Only your code and your progress are saved." : "No personal data is collected. Progress is saved in this browser on this device.");
+}
+const nice = n => n.charAt(0) + n.slice(1).toLowerCase();
+function openMe() {
+  const c = CLASSES[ME.c] || {};
+  $("#celBox").innerHTML = `<div class="award">${ICONS[ME.name] || "⭐"}</div><h2 id="celT">${esc(nice(ME.name))}</h2><p>Class ${esc(ME.c)} · ${esc(c.name || "")}<br>Is this not you? Log out.</p><div class="row" style="justify-content:center"><button class="btn" id="celOk">Keep learning ▶</button><button class="btn alt" id="outB" style="background:#fff;color:#43423f">Log out</button></div>`;
+  $("#cel").classList.add("open"); $("#celOk").focus();
+  $("#celOk").onclick = closeCel;
+  $("#outB").onclick = () => logout();
+}
+const closeCel = () => { $("#cel").classList.remove("open"); checkBadges(); };
+
+/* ------------------------------------------------ login screen: class first, then code */
+const ART = {
+  "5A": `<svg viewBox="-110 0 540 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-110" width="540" height="120" fill="#f3e3c8"/><circle cx="258" cy="34" r="17" fill="#d9a521"/><path d="M-110 100Q20 80 160 96T430 90V120H-110Z" fill="#d8b898"/><path d="M152 104Q158 78 148 58L155 56Q160 66 163 66Q167 60 174 54L179 58Q168 74 171 104Z" fill="#7a4a2a"/><g fill="#4f7f45"><ellipse cx="128" cy="48" rx="34" ry="20"/><ellipse cx="192" cy="47" rx="36" ry="20"/><ellipse cx="160" cy="30" rx="42" ry="22"/></g><g fill="#6b9a58"><ellipse cx="146" cy="25" rx="20" ry="9"/><ellipse cx="198" cy="41" rx="18" ry="8"/><ellipse cx="118" cy="43" rx="15" ry="7"/></g><g fill="#c8662c"><circle cx="130" cy="58" r="3.6"/><circle cx="150" cy="44" r="3.6"/><circle cx="172" cy="38" r="3.6"/><circle cx="186" cy="57" r="3.6"/><circle cx="208" cy="52" r="3.6"/><circle cx="112" cy="50" r="3.6"/></g></svg>`,
+  "5B": `<svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="sd" width="40" height="120" patternUnits="userSpaceOnUse"><rect width="40" height="120" fill="#8c2f24"/><rect y="0" width="40" height="8" fill="#2b2a28"/><path d="M0 8H40L20 26Z" fill="#f3e3c8"/><rect y="28" width="40" height="5" fill="#2b2a28"/><path d="M20 36L38 60L20 84L2 60Z" fill="#f3e3c8"/><path d="M20 45L31 60L20 75L9 60Z" fill="#2b2a28"/><path d="M20 53L25 60L20 67L15 60Z" fill="#d9a521"/><rect y="87" width="40" height="5" fill="#2b2a28"/><path d="M0 112H40L20 94Z" fill="#f3e3c8"/><rect y="112" width="40" height="8" fill="#2b2a28"/></pattern></defs><rect width="320" height="120" fill="url(#sd)"/></svg>`
+};
+let pick = null;
+function loginCard() {
+  const note = `<div class="safe"><span class="i" aria-hidden="true">🔒</span><div><b>Your Information Is Safe</b><ul>
+    <li>We never ask for your name, your email or a photo.</li><li>No names are shown on this website.</li>
+    <li>We save only your code, your scores, your badges and the days you practice.</li><li>Only Mr. Ramsey sees your scores.</li><li>Keep your code secret. Do not share it.</li></ul></div></div>`;
+  return `<section class="login" id="login">` + (!pick ? `<h2>1. Choose Your Class</h2><p>Then type your secret code.</p><div class="classes">${Object.entries(CLASSES).map(([c, v]) => `<button class="cls" data-c="${c}">${ART[c] || ""}<b>${c}</b><span>${esc(v.name)}</span><small>${esc(v.about)}</small></button>`).join("")}</div><p class="lmsg" id="lmsg" role="alert"></p>`
+    : `<h2>2. Type Your Code</h2><p>Class ${pick} · ${esc(CLASSES[pick].name)}. Your code is an animal and 3 numbers.</p><form class="codef" id="codef"><input id="code" aria-label="Your code" placeholder="ANIMAL123" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="24"><button class="btn" id="logB">Log in ▶</button></form><p class="lmsg" id="lmsg" role="alert"></p><button class="btn alt" id="chg" style="margin-top:6px">◀ Change class</button>`) + note + `</section>`;
+}
+function bindLogin() {
+  if (!$("#login")) return;
+  const redraw = () => { $("#login").outerHTML = loginCard(); bindLogin(); };
+  document.querySelectorAll(".cls").forEach(b => b.onclick = () => { pick = b.dataset.c; redraw(); $("#code").focus(); });
+  if ($("#chg")) $("#chg").onclick = () => { pick = null; redraw(); };
+  if ($("#codef")) $("#codef").onsubmit = async e => {
+    e.preventDefault();
+    const k = $("#code").value.toUpperCase().replace(/[^A-Z0-9]/g, ""), b = $("#logB"), c = pick;
+    if (!k) return loginMsg("Type your code first.");
+    b.disabled = true; b.textContent = "Logging in..."; loginMsg("");
+    let r = null; try { r = await call(JSON.stringify({ a: "login", c, k })); } catch (err) {}
+    if (r && r.ok) {
+      ME = { c, k, name: r.name, teacher: !!r.teacher, given: r.given || {}, team: r.team || 0, dirty: false };
+      guest = false; L = null; run = null; S = loadS();
+      const kept = !!(storeKey() && getLS(storeKey()));
+      if (r.s) take(r); setLS(MEKEY, ME);
+      if (kept) save();
+      snd("fanfare"); confetti(); route(); checkBadges(); return;
+    }
+    b.disabled = false; b.textContent = "Log in ▶";
+    if (!r || r.err === "server" || r.err === "busy") {
+      loginMsg("We cannot connect right now. Check your internet and try again.");
+      if (!$("#gst")) { $("#lmsg").insertAdjacentHTML("afterend", `<button class="btn alt" id="gst" type="button" style="margin:6px 10px 0 0">Look at the lessons now (stars will not be saved)</button>`); $("#gst").onclick = () => { guest = true; route(); }; }
+    } else if (r.err === "class") loginMsg(`This code is for class ${r.c}. Press Change class.`);
+    else if (r.err === "wait") loginMsg("Too many tries. Wait 10 minutes or ask Mr. Ramsey.");
+    else { loginMsg("This code is not right. Look at your card and try again."); $("#code").select(); $("#codef").classList.remove("shake"); void $("#codef").offsetWidth; $("#codef").classList.add("shake"); }
+  };
+}
+const loginMsg = t => { const m = $("#lmsg"); if (m) m.textContent = t; };
 const nextLesson = () => !PUB.length ? null : PUB.find(l => lessonOpen(l) && !lessonDone(l)) || PUB[PUB.length - 1];
 const lvlTag = (l, i) => `<span class="tag ${S.passed[qk(l, i)] ? "done" : ""}">${LEVELS[i].icon} ${LEVELS[i].short}${S.passed[qk(l, i)] ? " ✓" : ""}</span>`;
 const lessonPct = l => [0, 1].filter(i => S.passed[qk(l, i)]).length / 2 * 100;
@@ -328,19 +474,21 @@ function viewHome() {
   };
   $("#app").innerHTML = `
   <section class="hero"><div class="wrap">
-    <div style="padding-bottom:34px"><h1>Hello, Grade 5!</h1><p>Watch the video, look at the slides, then pass the quizzes to unlock the next lesson.</p>
-    ${nx ? `<a class="btn" href="#lesson-${nx.id}">▶ ${allDone ? "Review" : "Start"} Lesson ${nx.id}</a>` : `<a class="btn" href="#unit-${first.unit}">See the lessons ▶</a>`}</div>
+    <div style="padding-bottom:34px"><h1>Hello, ${ME ? esc(nice(ME.name)) + "! " + (ICONS[ME.name] || "") : "Grade 5!"}</h1><p>Watch the video, look at the slides, then pass the quizzes to unlock the next lesson.</p>
+    ${locked() ? `<a class="btn" href="#home" id="toLog">Log in ▼</a>` : nx ? `<a class="btn" href="#lesson-${nx.id}">▶ ${allDone ? "Review" : "Start"} Lesson ${nx.id}</a>` : `<a class="btn" href="#unit-${first.unit}">See the lessons ▶</a>`}</div>
     <div class="art"><div class="bubble">Let's learn some math!</div><img class="t" src="assets/teacher.png" alt="Cartoon of Mr. Ramsey waving"></div>
   </div></section>
   <div class="wrap">
-    ${nx ? `<div class="cont"><img src="${nx.poster}" alt=""><div class="grow"><small>${allDone ? "All posted lessons done!" : "Continue learning"}</small><h2>Lesson ${nx.id} · ${esc(nx.title)}</h2>
+    ${locked() ? loginCard() : (nx ? `<div class="cont"><img src="${nx.poster}" alt=""><div class="grow"><small>${allDone ? "All posted lessons done!" : "Continue learning"}</small><h2>Lesson ${nx.id} · ${esc(nx.title)}</h2>
       <div class="bar"><i style="width:${lessonPct(nx)}%"></i></div></div>
-      <a class="btn" href="#lesson-${nx.id}">Go ▶</a></div>` : `<div class="cont"><span class="soon">8-1</span><div class="grow"><small>Coming soon</small><h2>Lesson ${first.id} · ${esc(first.title)}</h2><span>Term 2 starts on ${opensOn(first).toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "long" })}.</span></div></div>`}
-    ${homeTrophies()}
+      <a class="btn" href="#lesson-${nx.id}">Go ▶</a></div>` : `<div class="cont"><span class="soon">8-1</span><div class="grow"><small>Coming soon</small><h2>Lesson ${first.id} · ${esc(first.title)}</h2><span>Term 2 starts on ${opensOn(first).toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "long" })}.</span></div></div>`) + homeTrophies() + teamCard()}
     <h2 class="sec-title">Term 2 Units</h2>
     <div class="mods">${UNITS.map(modCard).join("")}</div>
   </div>`;
+  bindLogin();
+  if ($("#toLog")) $("#toLog").onclick = e => { e.preventDefault(); $("#login").scrollIntoView({ behavior: "smooth" }); };
 }
+const locked = () => LOGIN && !ME && !guest;
 
 /* ------------------------------------------------ unit */
 function viewUnit(n) {
@@ -366,6 +514,7 @@ const STEPS = ["Watch", "Slides", "Key words", "Warm-Up", "Test Ready", "Boss Le
 let L = null, step = 0, run = null, back = null;   /* run = current quiz state; back = return-to-question info */
 
 function stepOpen(i) {
+  if (ME && ME.teacher) return true;
   const reach = S.reach[L.id] || 0;
   if (i <= 2) return i <= Math.max(reach, 0) || i === 0;
   if (i === 3) return reach >= 3;
@@ -403,6 +552,7 @@ function renderStep(opts = {}) {
   if (step === 0) {
     st.innerHTML = `${backBar}<h2>Step 1 · Watch the video</h2><div class="ican"><b>I can</b> ${fx(l.ican.replace(/^I can /, ""))}</div>
       <video id="vid" controls preload="metadata" playsinline poster="${l.poster}" src="${l.video}"></video>${back ? "" : nextBtn("Next: Slides", 1)}`;
+    watchVideo($("#vid"), l);
     if (opts.t !== undefined) { const v = $("#vid"); const go = () => { v.currentTime = opts.t; v.play().catch(() => {}); }; v.readyState ? go() : v.addEventListener("loadedmetadata", go, { once: true }); }
   } else if (step === 1) {
     st.innerHTML = `${backBar}<h2>Step 2 · Lesson slides</h2>
@@ -500,6 +650,11 @@ function renderResult(lv, head) {
   const l = L, qs = l.quizzes[lv], key = qk(l, lv);
   const score = run.picks.filter((p, i) => p === qs[i].a).length, pass = score >= PASS;
   const first = pass && !run.saved;
+  if (!run.logged) {
+    const n = S.tries[key] || 0;
+    if (n && score > (S.top[key] || 0)) S.back = 1;   /* Comeback Kid */
+    S.tries[key] = n + 1; S.top[key] = Math.max(S.top[key] || 0, score); run.logged = true; markDay(); save();
+  }
   if (first) { S.passed[key] = true; S.best[key] = Math.max(S.best[key] || 0, score); save(); run.saved = true; }
   const nxt = PUB[PUB.indexOf(l) + 1];
   let msg, buttons = "";
@@ -517,7 +672,7 @@ function renderResult(lv, head) {
   }
   $("#stage").innerHTML = `${head}<div class="result">${pass ? `<div style="font-size:64px">${AWARDS[lv].e}</div>` : ""}<div class="big">${score} / 5</div>${pass ? `<div class="st">${"⭐".repeat(score)}</div>` : ""}${msg}
     <div class="row" style="justify-content:center">${buttons}<button class="btn ${pass ? "alt" : ""}" id="again">Try again</button></div></div>`;
-  renderSteps(); $("#starCount").textContent = starTotal();
+  renderSteps(); counts();
   $("#again").onclick = () => { run = null; renderQuiz(lv); };
   const g = $("#goLv"); if (g) g.onclick = () => { run = null; step = +g.dataset.to; renderStep(); };
   if (first) {
@@ -525,7 +680,7 @@ function renderResult(lv, head) {
     const wasChamp = S.champ && S.champ[m.n], isChamp = champ(m);
     celebrate(lv, score, l, isChamp && !wasChamp ? () => { S.champ = S.champ || {}; S.champ[m.n] = true; save(); champion(m); } : null);
   }
-  else if (!pass) beep("wrong");
+  else { if (!pass) beep("wrong"); setTimeout(checkBadges, 700); }
 }
 
 /* ---------------- gamification ---------------- */
@@ -597,13 +752,78 @@ function celebrate(lv, score, l, done) {
   snd(big ? "big" : "fanfare");
   setTimeout(() => fireworks(big ? 9 : 4), 500); if (!big) confetti();
   const ok = $("#celOk"); setTimeout(() => ok.focus(), 1200);
-  ok.onclick = () => { $("#cel").classList.remove("open"); done && done(); };
+  ok.onclick = () => { if (done) { $("#cel").classList.remove("open"); done(); } else closeCel(); };
 }
 
 function champion(m) {
   $("#celBox").innerHTML = `<div class="award wiggle">🎖️</div><h2 id="celT">UNIT CHAMPION!</h2><p>You won every award in Unit ${m.n}. You are a math legend!</p><button class="btn" id="celOk">Amazing! ▶</button>`;
   $("#cel").classList.add("open"); snd("big"); setTimeout(() => fireworks(12), 400);
-  $("#celOk").onclick = () => $("#cel").classList.remove("open");
+  $("#celOk").onclick = closeCel;
+}
+
+/* ---------------- badges ---------------- */
+const unitDone = n => LESSONS.filter(l => l.unit === n && lessonDone(l)).length, unitAll = n => LESSONS.filter(l => l.unit === n).length;
+const bossWins = () => PUB.filter(trophy).length;
+const given = k => () => ME && ME.given && ME.given[k] ? 1 : 0;
+const BADGES = [   /* id, icon, name, how to get it, color, [now, goal] */
+  ["first", "🎬", "First Steps", "Watch your first lesson video.", "#1e6fb8", () => [Object.keys(S.vid).length, 1]],
+  ["lesson", "✅", "Lesson Complete", "Pass Warm-Up and Test Ready in a lesson.", "#2e7d32", () => [PUB.filter(lessonDone).length, 1]],
+  ["perfect", "🎯", "Perfect Score", "Get 5 out of 5 on a quiz.", "#c62828", () => [Object.values(S.top).concat(Object.values(S.best)).some(v => v === 5) ? 1 : 0, 1]],
+  ["comeback", "🚀", "Comeback Kid", "Try a quiz again and beat your score.", "#7b4bb3", () => [S.back ? 1 : 0, 1]],
+  ["roll", "🔥", "On a Roll", "Do math on the site 3 days in a row.", "#e0702a", () => [bestRun(), 3]],
+  ["video", "🍿", "Video Star", "Watch 10 lesson videos.", "#2a9d8f", () => [Object.keys(S.vid).length, 10]],
+  ["boss", "🐲", "Boss Beater", "Beat 3 Boss Levels.", "#8c2f24", () => [bossWins(), 3]],
+  ["unit8", "🔍", "Decimal Detective", "Complete every lesson in Unit 8.", "#a55f34", () => [unitDone(8), unitAll(8)]],
+  ["unit9", "🍕", "Fraction Builder", "Complete every lesson in Unit 9.", "#d9a521", () => [unitDone(9), unitAll(9)]],
+  ["unit10", "⚡", "Multiply Master", "Complete every lesson in Unit 10.", "#33609c", () => [unitDone(10), unitAll(10)]],
+  ["homework", "📚", "Homework Hero", "Mr. Ramsey gives this for great homework.", "#4f7f45", () => [given("homework")(), 1], 1],
+  ["helping", "🤝", "Helping Hand", "Mr. Ramsey gives this for helping a classmate.", "#c2447a", () => [given("helping")(), 1], 1]
+].filter(b => LOGIN || !b[6]);   /* the two teacher badges need the login */
+const hasBadge = b => { const [n, g] = b[5](); return n >= g || (!b[6] && S.seen.includes(b[0])); };
+const gotBadges = () => BADGES.filter(hasBadge);
+const dayStr = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+function markDay() { const t = dayStr(new Date()); if (!S.days.includes(t)) S.days = [...S.days, t].sort().slice(-60); }
+function bestRun() { let best = 0, n = 0, prev = null; S.days.forEach(d => { const t = Date.parse(d + "T00:00:00Z") / 864e5; n = prev !== null && t - prev === 1 ? n + 1 : 1; best = Math.max(best, n); prev = t; }); return best; }
+function watchVideo(v, l) {   /* counts when the student has really played 80% of the video */
+  const look = () => {
+    if (S.vid[l.id] || !v.duration) return;
+    let t = 0; for (let i = 0; i < v.played.length; i++) t += v.played.end(i) - v.played.start(i);
+    if (t >= v.duration * 0.8) { S.vid[l.id] = 1; markDay(); save(); counts(); if (v.ended) checkBadges(); }
+  };
+  v.addEventListener("timeupdate", look);
+  v.addEventListener("ended", () => { look(); if (!document.fullscreenElement) checkBadges(); });
+}
+let scal = ""; for (let i = 0; i <= 96; i++) { const a = i / 96 * 6.2832, r = 45 + 2.6 * Math.cos(a * 16); scal += `${i ? "L" : "M"}${(50 + r * Math.cos(a)).toFixed(1)} ${(50 + r * Math.sin(a)).toFixed(1)}`; }
+const medal = b => `<svg class="md" viewBox="0 0 100 125" aria-hidden="true"><path d="M28 78L16 120L31 112L41 123L50 86Z" fill="${b[4]}"/><path d="M72 78L84 120L69 112L59 123L50 86Z" fill="${b[4]}"/><path d="M28 78L16 120L31 112L41 123L50 86ZM72 78L84 120L69 112L59 123L50 86Z" fill="#000" opacity=".18"/><path d="${scal}Z" fill="${b[4]}"/><circle cx="50" cy="50" r="37" fill="#fff8e6"/><circle cx="50" cy="50" r="33.5" fill="none" stroke="${b[4]}" stroke-width="1.6" stroke-dasharray="2.5 3"/><text x="50" y="64" font-size="38" text-anchor="middle">${b[1]}</text><path d="M20 36A34 34 0 0 1 44 16" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".75"/></svg>`;
+function showBadges(list) {
+  const one = list.length === 1;
+  $("#celBox").innerHTML = `<div class="newb ${one ? "" : "many"}">${list.map(medal).join("")}</div><h2 id="celT">${one ? "Badge unlocked!" : list.length + " badges unlocked!"}</h2><p><b>${list.map(b => esc(b[2])).join(" · ")}</b>${one ? "<br>" + esc(list[0][3]) : ""}</p><button class="btn" id="celOk">Awesome! ▶</button>`;
+  $("#cel").classList.add("open"); snd("fanfare"); confetti();
+  $("#celOk").onclick = closeCel; $("#celOk").focus();
+}
+function checkBadges() {
+  if ($("#cel").classList.contains("open") || (LOGIN && (!ME || ME.teacher))) return;
+  const v = $("#vid"); if (v && !v.paused && !v.ended) return;   /* never cover a video that is playing */
+  const fresh = gotBadges().filter(b => !S.seen.includes(b[0]));
+  if (!fresh.length) return;
+  S.seen = [...new Set([...S.seen, ...fresh.map(b => b[0])])].sort(); save(); counts();
+  if (location.hash === "#trophies") viewTrophies();
+  showBadges(fresh);
+}
+function badgeWall() {
+  return `<h2 class="sec-title">My Badges · ${gotBadges().length} of ${BADGES.length}</h2><div class="badges">${BADGES.map((b, i) => {
+    const got = hasBadge(b), [n, g] = b[5]();
+    const inner = `${medal(b)}<b>${esc(b[2])}</b><small>${esc(b[3])}</small><span class="pg">${got ? "✓ Unlocked" : g > 1 ? `${Math.min(n, g)} of ${g}<span class="bar" style="display:block"><i style="width:${n / g * 100}%"></i></span>` : "🔒 Locked"}</span>`;
+    return got ? `<button class="bdg got" style="--c:${b[4]}" data-b="${i}">${inner}</button>` : `<div class="bdg off">${inner}</div>`;
+  }).join("")}</div>`;
+}
+
+/* class team goal: all the stars of one class together. No student is shown or ranked. */
+const GOALS = [50, 100, 250, 500, 1000, 1500, 2000, 3000, 4000, 5000];
+function teamCard() {
+  if (!ME) return "";
+  const t = ME.team || 0, g = GOALS.find(x => x > t) || 5760, c = CLASSES[ME.c];
+  return `<div class="team"><span class="e">${c.icon}</span><div class="grow"><h3>Team ${esc(c.name)} (${ME.c})</h3><div class="bar"><i style="width:${Math.min(100, t / g * 100)}%"></i></div><span>${t >= g ? "You collected every star. Amazing!" : `Your class needs ${g - t} more stars to reach ${g.toLocaleString("en-US")}.`}</span></div><div style="text-align:center"><div class="n">⭐ ${t.toLocaleString("en-US")}</div><small>stars together</small></div></div>`;
 }
 
 /* home trophy case */
@@ -612,11 +832,9 @@ function homeTrophies() {
   const n = LESSONS.length;
   const metals = ["#d08a4e", "#cfd6dc", "#f3c75a"];
   const plq = (e, label, got, tot, m) => `<div class="plq${got ? "" : " zero"}" style="--m:${m}"><div class="e">${e}</div><div class="c">${got}<span> / ${tot}</span></div><div class="l">${label}</div><div class="pb"><i style="width:${tot ? got / tot * 100 : 0}%"></i></div></div>`;
-  const open = UNITS.filter(m => m.open);
-  const champs = open.filter(m => S.champ && S.champ[m.n] || champ(m)).length;
   return `<a class="tcase" href="#trophies" aria-label="Open my Trophy Room">
     <div class="rk"><div class="ring">${r[1]}</div><b>${esc(r[2])}</b><small>⭐ ${starTotal()} stars</small></div>
-    <div class="plaques">${AWARDS.map((a, i) => plq(a.e, ["Bronze medals", "Silver medals", "Gold trophies"][i], PUB.filter(l => S.passed[qk(l, i)]).length, n, metals[i])).join("")}${plq("🎖️", "Champion badges", champs, open.length, "#e98b6d")}</div>
+    <div class="plaques">${AWARDS.map((a, i) => plq(a.e, ["Bronze medals", "Silver medals", "Gold trophies"][i], PUB.filter(l => S.passed[qk(l, i)]).length, n, metals[i])).join("")}${plq("🎖️", "Badges", gotBadges().length, BADGES.length, "#e98b6d")}</div>
     <span class="go">Trophy Room ▶</span></a>`;
 }
 
@@ -634,8 +852,10 @@ function viewTrophies() {
   <div class="wrap"><div class="rank"><span class="badge">${r[1]}</span><div class="grow"><small>My rank</small><h2>${r[2]}</h2>
     <div class="bar" style="margin:8px 0"><i style="width:${pct}%"></i></div><span>${nx ? `${st} ⭐ · ${nx[0] - st} more stars to become <b>${nx[2]}</b> ${nx[1]}` : `${st} ⭐ · You are a Legend!`}</span></div>
     <div><b style="font-size:28px">${awardCount()}</b> awards</div></div>
+    ${teamCard()}${badgeWall()}<h2 class="sec-title">My Medals and Trophies</h2>
     <p>🥉 Pass Warm-Up · 🥈 Pass Test Ready · 🏆 Beat the Boss Level · 🎖️ Get all 3 in every lesson of a unit</p>
     ${UNITS.filter(m => m.open).map(shelf).join("")}</div>`;
+  document.querySelectorAll(".bdg.got").forEach(b => b.onclick = () => showBadges([BADGES[+b.dataset.b]]));
 }
 
 /* confetti */
@@ -656,14 +876,18 @@ function confetti() {
 function route() {
   const h = location.hash.slice(1) || "home";
   let m;
-  if ((m = h.match(/^unit-(\d+)$/))) viewUnit(+m[1]);
+  if (locked()) viewHome();
+  else if ((m = h.match(/^unit-(\d+)$/))) viewUnit(+m[1]);
   else if ((m = h.match(/^lesson-(\d+-\d+)$/))) viewLesson(m[1]);
   else if (h === "trophies") viewTrophies();
   else viewHome();
+  if (ME && ME.teacher || guest) $("#app").insertAdjacentHTML("afterbegin", `<div class="tview">${guest ? "You are not logged in. Stars and badges are not saved. <a href='#home' id='gout'>Log in</a>" : "Teacher view: every lesson and level is open. Nothing is saved."}</div>`);
+  if ($("#gout")) $("#gout").onclick = () => { guest = false; S = blankS(); L = null; setTimeout(route); };
   window.scrollTo(0, 0);
 }
-addEventListener("hashchange", route);
+addEventListener("hashchange", () => { if ($("#outB")) $("#cel").classList.remove("open"); route(); checkBadges(); });
 route();
+if (ME && !ME.teacher) sync(ME.dirty ? "save" : "login"); else if (!LOGIN) checkBadges();   /* get new teacher badges and work from another device */
 }
 </script>
 </body>

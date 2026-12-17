@@ -16,6 +16,14 @@ const UNITS = [
    If the Ramadan timetable shifts the weeks, change TERM_START or a lesson's week. */
 const TERM_START = "2027-01-04";
 
+/* Student logins and tracking. TRACKER_URL is the web app address from the private Google Sheet (see tools/tracker).
+   While it is "", the site runs with no logins. Never put login codes in this file: this repo is public. */
+const TRACKER_URL = "";
+const CLASSES = {
+  "5A": { name: "Al Sidr", icon: "🌳", about: "A strong tree of the UAE" },
+  "5B": { name: "Al Sadu", icon: "🧶", about: "Traditional Emirati weaving" }
+};
+
 const LEVELS = [
   { name: "Level 1 · Warm-Up", short: "Warm-Up", color: "green", icon: "🟢", note: "Questions just like the worked examples in the book." },
   { name: "Level 2 · Test Ready", short: "Test Ready", color: "yellow", icon: "🟡", note: "Questions from the book's On My Own pages. These are like your test!" },
