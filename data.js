@@ -18,7 +18,7 @@ const TERM_START = "2027-01-04";
 
 /* Student logins and tracking. TRACKER_URL is the web app address from the private Google Sheet (see tools/tracker).
    While it is "", the site runs with no logins. Never put login codes in this file: this repo is public. */
-const TRACKER_URL = "";
+const TRACKER_URL = "https://script.google.com/macros/s/AKfycbwtCfRbVkEng_2jAw_xrfl0SpaXgCaU2rkBJu8XK9-3B8f2AihY6W_Y1nAfmPxWcpRnBA/exec";
 const CLASSES = {
   "5A": { name: "Al Sidr", icon: "🌳", about: "A strong tree of the UAE" },
   "5B": { name: "Al Sadu", icon: "🧶", about: "Traditional Emirati weaving" }
