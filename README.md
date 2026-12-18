@@ -15,3 +15,6 @@ Needs: cairocffi, kokoro-onnx, sherpa-onnx, arabic-reshaper, python-bidi, Pillow
 `tools/tracker/Code.template.gs` is the script that runs inside the private Google Sheet. The public copy has no codes in it. **Never commit login codes: this repo is public.**
 `TRACKER_URL` and `CLASSES` in `data.js` connect the site to the Sheet. With `TRACKER_URL = ""` the site runs with no logins and saves progress in the browser.
 To add a student or change a code, edit the Login Code column on the class tab. Keep the animal the same and the progress stays.
+
+## Quiz music
+Made in the browser (no audio files), off by default, one track per quiz level. The code starts at `/* background quiz music` in `index.html`. `MUS_VOL` sets the volume.
