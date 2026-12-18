@@ -529,8 +529,8 @@ let pick = null;
 function loginCard() {
   const note = `<div class="safe"><span class="i" aria-hidden="true">🔒</span><div><b>Your Information Is Safe</b><ul>
     <li>We never ask for your name, your email or a photo.</li><li>No names are shown on this website.</li>
-    <li>We save only your code, your scores, your badges and the days you practice.</li><li>Only Mr. Ramsey sees your scores.</li><li>Keep your code secret. Do not share it.</li></ul></div></div>`;
-  return `<section class="login" id="login">` + (!pick ? `<h2>1. Choose Your Class</h2><p>Then type your secret code.</p><div class="classes">${Object.entries(CLASSES).map(([c, v]) => `<button class="cls" data-c="${c}">${ART[c] || ""}<b>${c}</b><span>${esc(v.name)}</span><small>${esc(v.about)}</small></button>`).join("")}</div><p class="lmsg" id="lmsg" role="alert"></p>`
+    <li>We save only your code, your scores, your badges and the days you practice.</li><li>Only Mr. Ramsey sees your scores.</li><li>Please use only your own code.</li></ul></div></div>`;
+  return `<section class="login" id="login">` + (!pick ? `<h2>1. Choose Your Class</h2><p>Then type your student code.</p><div class="classes">${Object.entries(CLASSES).map(([c, v]) => `<button class="cls" data-c="${c}">${ART[c] || ""}<b>${c}</b><span>${esc(v.name)}</span><small>${esc(v.about)}</small></button>`).join("")}</div><p class="lmsg" id="lmsg" role="alert"></p>`
     : `<h2>2. Type Your Code</h2><p>Class ${pick} · ${esc(CLASSES[pick].name)}. Your code is an animal and 3 numbers.</p><form class="codef" id="codef"><input id="code" aria-label="Your code" placeholder="ANIMAL123" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="24"><button class="btn" id="logB">Log in ▶</button></form><p class="lmsg" id="lmsg" role="alert"></p><button class="btn alt" id="chg" style="margin-top:6px">◀ Change class</button>`) + note + `</section>`;
 }
 function bindLogin() {
