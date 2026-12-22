@@ -42,12 +42,13 @@ header .wrap{display:flex;align-items:center;gap:14px;min-height:72px;flex-wrap:
 nav{display:flex;gap:6px;flex-wrap:wrap}
 nav a{color:#fff;text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:500}
 nav a.on{background:var(--pill);color:var(--deep)}
+@media (max-width:600px){nav{gap:2px;flex-wrap:nowrap}nav a{padding:10px 9px;font-size:15px;white-space:nowrap}}
 .stars{background:#fff;color:var(--deep);border-radius:999px;padding:6px 14px;font-weight:600;display:flex;gap:6px;align-items:center;border:0;min-height:44px}
 </style>
 <header>
  <div class="wrap">
   <a class="brand" href="#home"><img src="assets/logo_small.png" alt="Hamdan Bin Zayed School logo"><span><b>Grade 5 Math</b><small>Hamdan Bin Zayed School</small></span></a>
-  <nav><a href="#home" id="nav-home">Home</a><a href="#unit-8" id="nav-u8"><span class="nl">Unit </span><span class="ns">U</span>8</a><a href="#unit-9" id="nav-u9"><span class="nl">Unit </span><span class="ns">U</span>9</a><a href="#unit-10" id="nav-u10"><span class="nl">Unit </span><span class="ns">U</span>10</a><a href="#trophies" id="nav-tr">🏆<span class="nl"> Trophies</span></a></nav>
+  <nav><a href="#home" id="nav-home">Home</a><a href="#unit-8" id="nav-u8">Unit 8</a><a href="#unit-9" id="nav-u9">Unit 9</a><a href="#unit-10" id="nav-u10">Unit 10</a><a href="#trophies" id="nav-tr">🏆<span class="nl"> Trophies</span></a></nav>
   <span class="chips"><span id="who"></span><span class="stars" title="Your stars">⭐ <span id="starCount">0</span></span><a class="stars" href="#trophies" title="Your awards" style="text-decoration:none">🏆 <span id="awCount">0</span></a></span>
  </div>
 </header>
