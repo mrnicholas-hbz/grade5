@@ -321,7 +321,8 @@ const getLS = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (
 const setLS = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const blankS = () => ({ passed: {}, best: {}, reach: {}, vid: {}, top: {}, tries: {}, days: [], seen: [], back: 0 });
 let ME = LOGIN ? getLS(MEKEY) : null;   /* { c, k, name, teacher, given, team, dirty } */
-let guest = false;                        /* only after a failed connection: lessons open, nothing is tracked */
+let guest = (() => { try { return sessionStorage.getItem("g5_guest") === "1"; } catch (e) { return false; } })();   /* code GUEST, or after a failed connection: look around, nothing is saved or sent */
+const setGuest = on => { guest = on; try { on ? sessionStorage.setItem("g5_guest", "1") : sessionStorage.removeItem("g5_guest"); } catch (e) {} };
 const storeKey = () => !LOGIN ? KEY : ME && !ME.teacher ? `${KEY}:${ME.c}:${ME.name}` : null;
 const loadS = () => { const k = storeKey(), o = Object.assign(blankS(), k && getLS(k)); Object.keys(o.best).forEach(q => { if (o.best[q] >= 4) o.passed[q] = true; }); return o; };
 let S = loadS(), rev = 0, sending = false, timer = 0;
@@ -531,7 +532,7 @@ function loginCard() {
     <li>We never ask for your name, your email or a photo.</li><li>No names are shown on this website.</li>
     <li>We save only your code, your scores, your badges and the days you practice.</li><li>Only Mr. Ramsey sees your scores.</li><li>Please use only your own code.</li></ul></div></div>`;
   return `<section class="login" id="login">` + (!pick ? `<h2>1. Choose Your Class</h2><p>Then type your student code.</p><div class="classes">${Object.entries(CLASSES).map(([c, v]) => `<button class="cls" data-c="${c}">${ART[c] || ""}<b>${c}</b><span>${esc(v.name)}</span><small>${esc(v.about)}</small></button>`).join("")}</div><p class="lmsg" id="lmsg" role="alert"></p>`
-    : `<h2>2. Type Your Code</h2><p>Class ${pick} · ${esc(CLASSES[pick].name)}. Your code is an animal and 3 numbers.</p><form class="codef" id="codef"><input id="code" aria-label="Your code" placeholder="ANIMAL123" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="24"><button class="btn" id="logB">Log in ▶</button></form><p class="lmsg" id="lmsg" role="alert"></p><button class="btn alt" id="chg" style="margin-top:6px">◀ Change class</button>`) + note + `</section>`;
+    : `<h2>2. Type Your Code</h2><p>Class ${pick} · ${esc(CLASSES[pick].name)}. Your code is an animal and 3 numbers. Visitors can type GUEST.</p><form class="codef" id="codef"><input id="code" aria-label="Your code" placeholder="ANIMAL123" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="24"><button class="btn" id="logB">Log in ▶</button></form><p class="lmsg" id="lmsg" role="alert"></p><button class="btn alt" id="chg" style="margin-top:6px">◀ Change class</button>`) + note + `</section>`;
 }
 function bindLogin() {
   if (!$("#login")) return;
@@ -542,11 +543,12 @@ function bindLogin() {
     e.preventDefault();
     const k = $("#code").value.toUpperCase().replace(/[^A-Z0-9]/g, ""), b = $("#logB"), c = pick;
     if (!k) return loginMsg("Type your code first.");
+    if (k === "GUEST") { ME = null; S = blankS(); L = null; run = null; setGuest(true); route(); return; }   /* visitors: never sent to the tracker */
     b.disabled = true; b.textContent = "Logging in..."; loginMsg("");
     let r = null; try { r = await call(JSON.stringify({ a: "login", c, k })); } catch (err) {}
     if (r && r.ok) {
       ME = { c, k, name: r.name, teacher: !!r.teacher, given: r.given || {}, team: r.team || 0, dirty: false };
-      guest = false; L = null; run = null; S = loadS();
+      setGuest(false); L = null; run = null; S = loadS();
       const kept = !!(storeKey() && getLS(storeKey()));
       if (r.s) take(r); setLS(MEKEY, ME);
       if (kept) save();
@@ -555,7 +557,7 @@ function bindLogin() {
     b.disabled = false; b.textContent = "Log in ▶";
     if (!r || r.err === "server" || r.err === "busy") {
       loginMsg("We cannot connect right now. Check your internet and try again.");
-      if (!$("#gst")) { $("#lmsg").insertAdjacentHTML("afterend", `<button class="btn alt" id="gst" type="button" style="margin:6px 10px 0 0">Look at the lessons now (stars will not be saved)</button>`); $("#gst").onclick = () => { guest = true; route(); }; }
+      if (!$("#gst")) { $("#lmsg").insertAdjacentHTML("afterend", `<button class="btn alt" id="gst" type="button" style="margin:6px 10px 0 0">Look at the lessons now (stars will not be saved)</button>`); $("#gst").onclick = () => { setGuest(true); route(); }; }
     } else if (r.err === "class") loginMsg(`This code is for class ${r.c}. Press Change class.`);
     else if (r.err === "wait") loginMsg("Too many tries. Wait 10 minutes or ask Mr. Ramsey.");
     else { loginMsg("This code is not right. Look at your card and try again."); $("#code").select(); $("#codef").classList.remove("shake"); void $("#codef").offsetWidth; $("#codef").classList.add("shake"); }
@@ -987,8 +989,8 @@ function route() {
   else if ((m = h.match(/^lesson-(\d+-\d+)$/))) viewLesson(m[1]);
   else if (h === "trophies") viewTrophies();
   else viewHome();
-  if (ME && ME.teacher || guest) $("#app").insertAdjacentHTML("afterbegin", `<div class="tview">${guest ? "You are not logged in. Stars and badges are not saved. <a href='#home' id='gout'>Log in</a>" : "Teacher view: every lesson and level is open. Nothing is saved."}</div>`);
-  if ($("#gout")) $("#gout").onclick = () => { guest = false; S = blankS(); L = null; setTimeout(route); };
+  if (ME && ME.teacher || guest) $("#app").insertAdjacentHTML("afterbegin", `<div class="tview">${guest ? "Guest view: you can look around. Stars and badges are not saved. <a href='#home' id='gout'>Log in with a student code</a>" : "Teacher view: every lesson and level is open. Nothing is saved."}</div>`);
+  if ($("#gout")) $("#gout").onclick = () => { setGuest(false); S = blankS(); L = null; setTimeout(route); };
   window.scrollTo(0, 0);
 }
 addEventListener("hashchange", () => { if ($("#outB")) $("#cel").classList.remove("open"); route(); checkBadges(); });
